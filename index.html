@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Earth</title>
+<style>
+  html,body{margin:0;height:100%;background:#05040f;overflow:hidden}
+  canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;cursor:grab;touch-action:none}
+  canvas:active{cursor:grabbing}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+"use strict";
+// ---------- Land mask: real coastlines (Natural Earth 1:50m), 512x256 equirectangular bitmask ----------
+const LAND_B64="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6O//PwAAYP////8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/r///z/073z+//+fEwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGL///v9D/v////////w/AAAAAAAAAAAAAACAAwAAAAAAgAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8BwP83/v//////////AAAAAAAAAAAAAAByAHAAAAAAAPgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIj/7/c/B/D/////////ZwAAAAAAj/0/AAAAAAAAAAAAAADcPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwA+D/+NwD//////////w8AAAAAAP4PAAAAAAAAAAAAAAAAgD8LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgA/48/Hy/x/+//////////8DAAAAAAAd5wAAAAAAAAAAAAAAAADAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAHAoAHuP8B8P//////////TQAAAAAA4MMHAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAHAACAAfx/APj//////////z8AAAAAAMAAAAAAAAAAAAABAAAAAAH/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8ODigHPUBYADAr/////////8BAAAAAAAAAAAAAAAAAID8AQAAAADg//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAwPDjQxzjgT8AAADg////////DwAAAAAAAAAAAAAAAAD4AwAAAAD/////AwAAAPp7AAAAAAAAAAAAAAAAAAAAAACADwCA5/9/AAAAgP///////wsAAAAAAAAAAAAAAAAAPwAAAAD4/////wAAAACwBDwAAAAAAAAAAAAAAAAAAID/AQAAAAAAAAAAAID///////8GAAAAAAAAAAAAAAAAwAcAAAAA+P///48BAAAAgAEAAAAAAAAAAAAAAAAAAACA/w8ABz9/PO4DAAAA/v////+PBwAAAAAAAAAAAAAAAOABABAY+P/////4/4E/AAAPAAAAAAAAAAAAAAAAAAAAwH++ycM+E94/AAAAAP///////wEAAAAAAAAAAAAAAAB4AAB8BPn//////////wAAAQAAAAAAAAAAAAAAAAAAAOCf/78HPgLf/z8AAAD+/////38AAAAAAAAAAAAAAAAAfgAAfITn/////////38AgH8eAAAAAAD4////////////+AcA8HfwgQAA+P//HwAAAAAI/v///////////////wv//8A4QAAAAAAAAAAADwgAwP////9/AAAA8H8AAAAAAACe/x8AH/7//z8AALz/////zwEAAAAAAAAAqQYAAACAAkB//L//////////////////BwAAAAAAAP7//x8AQE4A/v//gB8A3Pz/AAAY//////8AAAAAAAAAyP8DAAAAADCAf/7//////////////////weAGAAAAAD/////h/f/f8D/fnA8gA/1/wEAgP////8PAAAAAAAAAP3//wEAYADAH37+////////////////////f/h//P8HAAAAAAAAAABAPP6fhzjwP4D//08AAAAA/v///////78AAADAP/5nEAADQgAAAAAAAAAAAAAAAAAAAAAAAMD/PwAAAAAAAAAA8HfAvwAM+CMA+v8PAAAA/P////////8fAAAAAH4cAAAAAAMAAAAAAAAAAAAAAAAAAAAAAACA/38AAAAAAAAAAAAAAAAAAPD/AcD/BwAAAP//////////DwAAIAB4DgAAAMABAAAAAAAAAAAAAAAAAAAAAAAAAOGfCwAAAAAAAAAAAAAAAGD8f4AB/y8AAID////+/////wcAAAADbAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAALgAwAAAAAAAAAAAAAAAAAh/3+Ah/8PAAD4/38E8P////8DAAcA/gEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAB/j/////////////////7wP+/yEAwP8/AAAA/x8AAAAA/n/4/zH+////////////////////HwAAAAAAAAAIAAIA+P///////////////+cPDP8HAID/PwAAAP4HAAAAgP8//P/H////////////////////////////////PwAgAPj////////////////QEAS8BwCA/z8AAAB4AAAAAND/D////////////////////////////////////z8AAMD///////////////8/AAQA+AgAAP8fAAAAAAAAAAD8/8P///////////////////////////////////9/AADg////////////////DwBA3oADAAD8DwAAAAAAQAAA///B//////////////////////////////////7/AwAA8P///////////////wcAAPwDCAAA/A8AAAAAAAAAgP//gP//////////////////////////////f3D+fwAAAKD//x7///////////8DAAD+HwAAAMgHAAAAAAAAAID//8H//////////////////////////////z8Q/w8AAADM/39/+P//////////AQAA/B8AAAAABwAAAAAAAAAA/v8DBvz///////////////////////////8PwBcAAAAAAPwfAwD8/////////wEAAP4fGAAAAAAAAAAAAAAAgP//A/z///////////////////////////8OH/AAAAAAAACkPgAAsP////////8HAAD/f34AAAAAAAAAAAAAAAAf/wD+//////////////////////////8DAAB4AAAAAAAAAE8AAMD9////////DwAA/L9/AAAAAAAAAAAAQAMAAP+A+P//////////////////////////AAAAPgAAAAAAAIBxAACA/P///////x8AAPj//wAAAAAAAAAAACAfAEB+hPn/////////////////////////PwAAgH8AAAAAAABgAAAAAPf/////////AwD4//8AAAAAAAAAAAAADwBw/MD//////////////////////////x8AAMD/AAAAAAAANAAAAADU/////////w8A+P//AwAAAAAAAAAAgB4AMA/A//////////////////////////8HAADgPwAAAAAAABsAAAAAzP//////////A/7//wcAAAAAAAAAAGA+AHABwP//////////////////////////AQAA4D8AAAAAAAAAAAAAAID//////////4f///8/AAAAAAAAAADweAAggPP//////////////////////////wcAAOAPAAAAAAAEAAAAAACI/v////////8H////dwAAAAAAAAAAfPAA8O/////////////////////////////vAADABwAAAAAAAAAAAAAAEP//////////H/////8BAAAAAAAAAHj8AP///////////////////////////////w0AwAMAAAAAAAAAAAAAAAD8/////////w//////AQAAAAAAAAB8/MP///////////////////////////////8NAMABAAAAEAAAAAAAAAAA9P////////8f/////wAAAAAAAAAADPzh////////////////////////////////DQCAAQAAAAAAAAAAAAAAAPj//////////////48BAAAAAAAAAAD8+f///////////////////////////////wwAAAAAAAAAAAAAAAAAAAD8/////////////6fHAAAAAAAAAAAABfz///////////////////////////////8cACAAAAAAAAAAAAAAAAAAMP////////////9gwAAAAAAAAAAAACD/////////////////////////////////HAAAAAAAAAAAAAAAAAAAAMD+//////////8/H+AHAAAAAAAAAADA/////////////////////////////////wQAAAAAAAAAAAAAAAAAAACA/P//////////3w/wDwAAAAAAAAAA/P///////////////////////////////38EAAAAAAAAAAAAAAAAAAAAgP////////////8PABwAAAAAAAAAAOD///////////////////////////////8/BAAAAAAAAAAAAAAAAAAAAAD////////////7HwIQAAAAAAAAAADg////////j/9/8P//////////////////HwwAAAAAAAAAAAAAAAAAAAAA/////////////x8EAAAAAAAAAAAAwP//////B8P/H/j//////////////////w8AIAAAAAAAAAAAAAAAAAAAAP/////////////HAQAAAAAAAAAAAMD///n//8P7/wf2//////////////////8HAggAAAAAAAAAAAAAAAAAAAD/////////////OAAAAAAAAAAAAADA///h//8Bwf8D/v//////////////////AwQAAAAAAAAAAAAAAAAAAACA////////////HwwAAAAAAAAAAAAAwP/P4///AQD/B////////////////////wE+AAAAAAAAAAAAAAAAAAAAgP///////////w8AAAAAAAAAAAAA+P8fgQ///wAA/g/+/////////////////3cAfgAAAAAAAAAAAAAAAAAAAID///////////8HAAAAAAAAAAAAAPj/DzAP/H8AAPgP+P////////////////8DgA0AAAAAAAAAAAAAAAAAAACA////////////HwAAAAAAAAAAAAD4/w8QfvD/wAP4H+D/////////////////AYABAAAAAAAAAAAAAAAAAAAAgP///////////wAAAAAAAAAAAAAA8P8DAPDw/+8f/D/A/////////////////wAAAAAAAAAAAAAAAAAAAAAAAID//////////38AAAAAAAAAAAAAAPj/ATDg8hL+////+P//////////////z38AgAMAAAAAAAAAAAAAAAAAAAAA//////////9/AAAAAAAAAAAAAAD4/xAwwPDh////P/D//////////////2McAIADAAAAAAAAAAAAAAAAAAAAAP//////////NwAAAAAAAAAAAAAA+P8AEIDA4f///z/g/////////////38APACAAwAAAAAAAAAAAAAAAAAAAAD+/////////xMAAAAAAAAAAAAAAPh/AAAAAOP///8/4P////////////9/AHwAwAEAAAAAAAAAAAAAAAAAAAAA/P////////8HAAAAAAAAAAAAAAD4fwAAPICB////P+D//////////////wnwAOABAAAAAAAAAAAAAAAAAAAAAPj/////////DwAAAAAAAAAAAAAAgB8A9jAAAf/////w//////////////8f4AD0AAAAAAAAAAAAAAAAAAAAAAD4/////////w8AAAAAAAAAAAAAAIAA/n8AAIDE+P//////////////////D/Ag/AAAAAAAAAAAAAAAAAAAAAAA8P////////8LAAAAAAAAAAAAAACAwf//AAAAAPj//////////////////wPwoP8AAAAAAAAAAAAAAAAAAAAAAPD/////////BwAAAAAAAAAAAAAAgP//fwAAAMD4//////////////////8DMPA7AAAAAAAAAAAAAAAAAAAAAACA/////////wEAAAAAAAAAAAAAAMD//z8AAAAA+P//////////////////BwBcAwAAAAAAAAAAAAAAAAAAAAAAgP7//////38AAAAAAAAAAAAAAADw////AAAAAPz//////////////////w8ANgAAAAAAAAAAAAAAAAAAAAAAAAD+//////8/AAAAAAAAAAAAAAAA+P///w/AAQD8//////////////////8PAAQAAAAAAAAAAAAAAAAAAAAAAAAA/P//////HwAAAAAAAAAAAAAAAPj///8/8AcA/v//////////////////HwAGAAAAAAAAAAAAAAAAAAAAAAAAAJz//////w8AAAAAAAAAAAAAAAD8////f+B/GP7//////////////////x8AAgAAAAAAAAAAAAAAAAAAAAAAAACY//////8PAAAAAAAAAAAAAAAA/P/////z//////////////////////8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAGP////uBDgAAAAAAAAAAAAAAAPz///////////+f////////////////PwAAAAAAAAAAAAAAAAAAAAAAAAAAACD///8BABwAAAAAAAAAAAAAAAD+////////v/3/D////////////////x8AAAAAAAAAAAAAAAAAAAAAAAAAAABA/v9/AAAcAAAAAAAAAAAAAAAA/////////////x/+//////////////8fAAAAAAAAAAAAAAAAAAAAAAAAAAAA0Pj/PwAAPAAAAAAAAAAAAABA4P///////////P8f/P//////////////DwAAAAAAAAAAAAAAAAAAAAAAAAAAAMDx/z8AADgAAAAAAAAAAAAAAOD///////////j/f/D+/////////////wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4/8fAAAwAAAAAAAAAAAAAADw///////////x/38A/v////////////8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOL/PwAAMAAAAAAAAAAAAAAA+P//////////8f9/gfz/////////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAADG/x8AAAAAAAAAAAAAAAAAAPj//////////+P//8EAgP///////////xEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhP8fAAAAAgAAAAAAAAAAAAD8///////////D///hAQD///////////8YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAj/HwAAAAAAAAAAAAAAAAAA/v//////////h////w8A/v////////8/GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/h8AAD4AAAAAAAAAAAAAAP7//////////4f///8PAPT/////////HQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwfAADhAQAAAAAAAAAAAAD///////////8P////HwD8////+////wEAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAD8PwAMAAcAAAAAAAAAAAAA////////////H////w8A+P//D/j//zEAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAA/D+ADwAOAAAAAAAAAAAAAP///////////x////8HAAD//w/4//8QAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAPx/gA8APAEAAAAAAAAAAAD+//////////8f/v//AwCA//8H4P9/IAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAD4f4AHEAAeAAAAAAAAAAAA/v//////////H/z//wMAAP//AeD/PxgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P/RBwBAfgAAAAAAAAAAAP7//////////z/4//8BAAD//wDA/z8YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID//wcADgQAAAAAAAAAAAD+//////////9/+P//AAAA/38AwP9/AAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8DAAAAAAAAAAAAAAAA/v//////////f/D/fwAAAP8fAMD//wAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/AwAAAAAAAAAAAAAAAP7////////////g/wcAAAD/HwDA/f8BADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA+OsAAAAAAAAAAAAAAAD/////////////4P8DAAAA/gMAAPj/AwAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/AwAAAAAAAAAAAEAA/////////////+H/AAAAAP4DAAD4/wcAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/wMAAAAAAAAAAAAAAP/////////////nPwAAAAD8AwAA+P8HABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAD/////////////zw8AAAAA/AMAAPD/BwCQAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AQAAAAAAAAAAAAAA/////////////98AAAAAAPwDAAAw/w8AEAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AEABAAAAAAAAAAAAP////////////8/AAAAAAD4AwAAMPwHALACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOABAAMAAAAAAAAAAAD4////////////H4ABAAAA+AEAADD4BwAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAeB/AAAAAAAAAAAA+P///////////z/4AQAAAPADAAAQ8AMA4AIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAPg+3cBAAAAAAAAAPD//////////////wAAAADwAQAAEOAAAAICAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH8Pv/AQAAAAAAAADg//////////////8AAAAA4AQAABBgAADBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbvv//wEAAAAAAAAA4P//////////////AAAAAGAEAAAwIACAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADD+//8PAAAAAAAAAMD/////////////fwAAAAAADAAAcAAAAMAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAg/v//HwAAAAAAAADA/////////////38AAAAAAAwAAGAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPz//z8AAAAAAAAAAP////////////8/AAAAAAAMAADAAQBAIAsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8//9/AgAAAAAAAAD8/4H/////////PwAAAAAABAAAgAMAYBAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P///x8AAAAAAAAA+HcA/////////x8AAAAAAAAAgIEHAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPz///8/AAAAAAAAADAAAO////////8PAAAAAAAAAACPBwD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8////fwAAAAAAAAAAAADA////////BwAAAAAAAAAAjgcAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P///38AAAAAAAAAAAAAwP///////wMAAAAAAAAAADwHAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////AAAAAAAAAAAAAMD///////8BAAAAAAAAAAB4DoD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////wEAAAAAAAAAAADA////////AAAAAAAAAAAA8A3I/wAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA//////8BAAAAAAAAAAAAwP//////fwAAAAAAAAAAAOQX+P8xYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP//////AAAAAAAAAAAAAOL//////x8AAAAAAAAAAADgA/h/hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAMD/////fwcAAAAAAAAAAADg//////8fAAAAAAAAAAAAwA/4fwQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg//////8/AAAAAAAAAAAA4P//////DwAAAAAAAAAAAJAP8H9kAHgCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P///////AEAAAAAAAAAAOD//////wcAAAAAAAAAAACAX/AfHAJwHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKD///////8FAAAAAAAAAADA//////8DAAAAAAAAAAAAAD/gPx4AYPwAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/////////wAAAAAAAAAAgP//////AQAAAAAAAAAAAAB/gB822OP+BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P////////8BAAAAAAAAAAD//////wEAAAAAAAAAAAAAfAAINACg/z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/////////AwAAAAAAAAAA/v////8AAAAAAAAAAAAAAHgAACQAAPx/AAMAAAAAAAAAAAAAAAAAAAAAAAAAAADg/////////z8AAAAAAAAAAP7/////AQAAAAAAAAAAAABwAAAkAADwf4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P////////8/AAAAAAAAAAD8////fwAAAAAAAAAAAAAAAAEAAACA4P9zEAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD/////////PwAAAAAAAAAA/P////8AAAAAAAAAAAAAAMBjAAAAAOD/AyAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/////////z8AAAAAAAAAAPz/////AAAAAAAAAAAAAACA/wAAAADA/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP////////8/AAAAAAAAAAD4/////wAAAAAAAAAAAAAAAOAHAAAA0A8HgAQAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////PwAAAAAAAAAA+P////8AAAAAAAAAAAAAAAAA4D0MAAAPBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////x8AAAAAAAAAAPj/////AAAAAAAAAAAAAAAAAAAGAwAAAE4ACAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7///////8fAAAAAAAAAAD4/////wEAAAAAAAAAAAAAAAAAiAEAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+////////BwAAAAAAAAAA8P////8DAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P///////wcAAAAAAAAAAPD/////IwAAAAAAAAAAAAAAAAAAAAYABAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj///////8DAAAAAAAAAAD4/////wMAAAAAAAAAAAAAAAAAAAD8BQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4////////AQAAAAAAAAAA/P////8DQAAAAAAAAAAAAAAAAAAA/gMOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P///////wEAAAAAAAAAAPz/////A3AAAAAAAAAAAAAAAAAAAP4BDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD///////8BAAAAAAAAAAD8/////wNwAAAAAAAAAAAAAAAAADj/AT4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg////////AQAAAAAAAAAA/v////8D+AAAAAAAAAAAAAAAAAD8/wF+AAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAwP///////wEAAAAAAAAAAP7/////Af4AAAAAAAAAAAAAAAAA/v8DfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////8AAAAAAAAAAAD+/////4B/AID//////////////wAAsIH//////78CAAAAAAAAAAAAAAAAAAAAAAAA/P//////AAAAAAAAAAAA/v///z+APwAAAAAAAAAAAAAAAED//z//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj//////wAAAAAAAAAAAP7///8fgD8AAAAAAAAAAAAAAADA/////wAAAAAAMAABAAAAAAAAAAAAAAAAAAAAAADw/////38AAAAAAAAAAAD+////D4A/AAAAAAAAAAAAAAAA4P////8AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAA8P//////AAAAAAAAAAAA/P///wOAPwAAAAAAAAAAAAAAAOD/////AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/////fwAAAAAAAAAAAPj///8BgB8AAAAAAAAAAAAAAAD+/////wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/////z8AAAAAAAAAAAD4////A4AfAAAAAAAAAAAAAADA//////8PAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P////8/AAAAAAAAAAAA8P///wPAHwAAAAAAAAAAAAAA8P//////DwAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/////HwAAAAAAAAAAAPD///8DwA8AAAAAAAAAAAAAAPj//////x8AABAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/////w8AAAAAAAAAAADg////B8APAAAAAAAAAAAAAAD8//////8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P////8AAAAAAAAAAAAA4P///wPADwAAAAAAAAAAAAAA/P//////fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD///8fAAAAAAAAAAAAAOD///8DwAcAAAAAAAAAAAAAAP7///////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw////DwAAAAAAAAAAAADg////AYAHAAAAAAAAAAAAAAD8////////AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+P///wcAAAAAAAAAAAAA4P//fwAAAAAAAAAAAAAAAAAA/v///////wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD///8HAAAAAAAAAAAAAOD//38AAAAAAAAAAAAAAAAAAPz///////8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4////BwAAAAAAAAAAAADA//9/AAAAAAAAAAAAAAAAAAD8////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+P///wcAAAAAAAAAAAAAwP//PwAAAAAAAAAAAAAAAAAA/P///////wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj///8HAAAAAAAAAAAAAID//z8AAAAAAAAAAAAAAAAAAPj///////8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8////AQAAAAAAAAAAAAAA//8fAAAAAAAAAAAAAAAAAAD4////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+P///wEAAAAAAAAAAAAAAP//DwAAAAAAAAAAAAAAAAAA+P///////wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPz//38AAAAAAAAAAAAAAAD+/wcAAAAAAAAAAAAAAAAAAPD///////8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8//+/AAAAAAAAAAAAAAAA/v8HAAAAAAAAAAAAAAAAAADw////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P//PwAAAAAAAAAAAAAAAPz/AQAAAAAAAAAAAAAAAAAA4P8/4P///wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPz//x8AAAAAAAAAAAAAAAD8/wAAAAAAAAAAAAAAAAAAAPD/A4D///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8//8fAAAAAAAAAAAAAAAA/H8AAAAAAAAAAAAAAAAAAADw/wAA9/9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P//DwAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAAAAAAAA8AMAAPP/fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7/PwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAADo/z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P8/AAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAA//9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/PwAAAIACAAAAAAAAAAAAAAAAAAAAAAAAAP//fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/x8AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAID//38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8fAAAAACIAAAAAAAAAAAAAAAAAAAAAAACA//8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADcAQAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAP9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAACA/38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAgP8nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAYAAACgAgAAAAAAAAAAAAAAAAAAAAAAAAD/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAHAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAA/z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAQP8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAEAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAD/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAABA/gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAcAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAOD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAwAAAAAAAAAAAAAAAAAAAAAAAADw/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGD/AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4D8ANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADcAwAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAJD/4AcADP4PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAABg/wcAAAAA/f/////n8v///z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAA/////wUA+P//////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmAAAAAAAAAAAAAAAAAAAAAAAA+P////8HAP///////////////38IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOvgAAAAAAAAAAAAAAAAAAAACAA/7/////B8D//////////////////wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAwvH8AAAAAAAAAAAAAAAAAQAAAgP///////wH///////////////////8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAYHj/AgAAAAAAAAAAAACAf/7HBv7///////+D////////////////////3x8AAAAAAAAAAAAAAAAAAAAAAAAAAIB+/wEAAAAAAAAAgOZf////////////////wf//////////////////////AQAAAAAAAAAAAAAAAAAAwE8AAABAeP4DAAAAAAAAAAD///////////////////D//////////////////////wMAAAAAAAAAAAAAAAAAACAAQAIAAAD/AwAAAAAAAADg/////////////////3/+//////////////////////8DAAAAAAAAAAAAABgAAAAA/P9/8CD//wAAAAAAAAAA/v////////////////////////////////////////87AgAAAAAAAAAAAADADmIAAP////////8BAAAAAAAABPz/////////////////////////////////////////BwAAAAAAAAAAAMB///+/BwD+//////+/AAAAAAAAAMD/////////////////////////////////////////fwAAAAAAAAAAALH/////////////////HwAAAAAAAAD8//////////////////////////////////////////8AAAAAAAAAAHD+////////////////PwAAAAAAAAD///////////////////////////////////////////9/AAAAAAAAAAAU/v//////////////BwAAAAAAAAD4////////////////////////////////////////////fwAAAAAAAID/8/////////////////8AAAAAAACA//////////////////////////////////////////////8hAAAAAAAA8P////////////////8DAAEAAP4D4P//////////////////////////////////////////////DwAAAADAB+D///////////////8PADwAAAD/A6D/////////////////////////////////////////////HwAAAAAAADgA4P///////////////wcABgaA/wcAGMD//////////////////////////////////////////wcAAAAAAAAAAPz///////////////8fAPwH+A8AAPz///////////////////////////////////////////8PAAAAAAAAAP7///////////////////8AAAAAwP//////////////////////////////////////////////HwAAAAAAAEDw////////////////////AwAACPj///////////////////////////////////////////////8AAAAAAAAAwP///////////////////38A////////////////////////////////////////////////////DwAAAOA/AP//////////////////////8P///////////////////////////////////////////////////38AAAAAgP///////////////////////////////////////////////////////////////////////////////wcAAP4fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
+const TW=512, TH=256;
+
+// ---------- Helpers ----------
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const pack=(r,g,b)=>(255<<24)|((b&255)<<16)|((g&255)<<8)|(r&255);
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+0.5)/16);
+const bay=(x,y)=>BAYER[(y&3)*4+(x&3)];
+
+// seeded random
+let seed=1337;
+const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+
+// 3D value noise
+function h3(x,y,z){let n=(x*374761393+y*668265263+z*1274126177)|0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;}
+function noise3(x,y,z){
+  const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);
+  const xf=x-xi,yf=y-yi,zf=z-zi;
+  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
+  const a=lerp(lerp(h3(xi,yi,zi),h3(xi+1,yi,zi),u),lerp(h3(xi,yi+1,zi),h3(xi+1,yi+1,zi),u),v);
+  const b=lerp(lerp(h3(xi,yi,zi+1),h3(xi+1,yi,zi+1),u),lerp(h3(xi,yi+1,zi+1),h3(xi+1,yi+1,zi+1),u),v);
+  return lerp(a,b,w);
+}
+function fbm(x,y,z,oct){let s=0,a=0.5,f=1,n=0;for(let i=0;i<oct;i++){s+=a*noise3(x*f,y*f,z*f);n+=a;a*=0.5;f*=2.03;}return s/n;}
+
+// ---------- Palette & shading ramps ----------
+const N_SH=7; // shades per ramp
+const NIGHT=[7,9,26];
+function makeRamp(base){
+  const c=hex(base),out=[];
+  for(let k=0;k<N_SH;k++){
+    const t=k/(N_SH-1);let col;
+    if(t<0.72){
+      const s=t/0.72;
+      const dark=[lerp(c[0]*0.22,NIGHT[0],0.5),lerp(c[1]*0.22,NIGHT[1],0.5),lerp(c[2]*0.24,NIGHT[2]+18,0.5)];
+      const e=Math.pow(s,0.85);
+      col=[lerp(dark[0],c[0],e),lerp(dark[1],c[1],e),lerp(dark[2],c[2],e*0.92+0.08)];
+    }else{
+      const s=(t-0.72)/0.28;
+      col=[lerp(c[0],Math.min(255,c[0]*1.12+22),s),lerp(c[1],Math.min(255,c[1]*1.1+16),s),lerp(c[2],Math.min(255,c[2]*1.04+6),s)];
+    }
+    out.push(pack(col[0]|0,col[1]|0,col[2]|0));
+  }
+  return out;
+}
+// surface classes
+const C={DEEP:0,OCEAN:1,SHALLOW:2,COAST:3,SEAICE:4,ICE:5,TUNDRA:6,TAIGA:7,FOREST:8,GRASS:9,SAVANNA:10,JUNGLE:11,DESERT:12,DUNE:13,STEPPE:14,ROCK:15,PEAK:16,LAKE:17};
+const BASE=["#0f2a63","#17468f","#1f63ad","#2a93bd","#c9dde9","#eef5fa","#8b8d68","#2c5638","#3b7633","#68a03c","#b4a44e","#1d6328","#e2c47c","#d49853","#a69b63","#7b6753","#e6ebef","#2a6fa8"];
+const RAMPS=BASE.map(makeRamp);
+const CLOUD=makeRamp("#f6f9fc");
+const ATMO=makeRamp("#6cb4ff");
+const GLINT=[pack(150,200,240),pack(214,236,255)];
+const CITY=[pack(255,170,60),pack(255,214,120),pack(255,246,200)];
+const DUSK=pack(232,138,96);
+const isWater=c=>c<=C.COAST||c===C.LAKE;
+
+// ---------- Build planet textures ----------
+const land=new Uint8Array(TW*TH);
+(()=>{const bin=atob(LAND_B64);for(let i=0;i<TW*TH;i++)land[i]=(bin.charCodeAt(i>>3)>>(i&7))&1;
+  for(let y=0;y<TH;y++){const lat=90-(y+0.5)*180/TH;if(lat<-79)for(let x=0;x<TW;x++)land[y*TW+x]=1;}})();
+
+// distance-to-coast for ocean depth (BFS, wraps in longitude)
+const dist=new Uint8Array(TW*TH).fill(255);
+(()=>{let q=[];for(let i=0;i<TW*TH;i++)if(land[i]){dist[i]=0;q.push(i);}
+  for(let d=1;d<=24&&q.length;d++){const nq=[];for(const i of q){const x=i%TW,y=(i/TW)|0;
+    const nb=[y*TW+(x+1)%TW,y*TW+(x+TW-1)%TW,y>0?i-TW:-1,y<TH-1?i+TW:-1];
+    for(const j of nb)if(j>=0&&dist[j]===255){dist[j]=d;nq.push(j);}}q=nq;}})();
+
+function boxScore(lon,lat,boxes){let s=0;for(const b of boxes){
+  const dx=Math.max(b[0]-lon,0,lon-b[1]),dy=Math.max(b[2]-lat,0,lat-b[3]);
+  const v=1-Math.hypot(dx,dy)/(b[4]||5);if(v>s)s=v;}return s;}
+// [lonMin,lonMax,latMin,latMax,falloff]
+const DESERTS=[[-16,33,16,31,6],[33,58,14,31,4],[55,72,24,34,4],[90,112,38,46,4],[76,92,36,41,3],[118,142,-31,-20,5],[13,22,-27,-19,3],[-116,-104,27,36,3],[-72,-69,-27,-18,2],[-70,-66,-48,-38,3],[50,62,36,44,3],[-6,10,27,32,4]];
+const DUNES=[[-8,30,18,28,3],[45,56,17,22,3],[122,136,-28,-22,3]];
+const STEPPE=[[45,90,42,51,4],[-104,-96,33,49,3],[100,118,42,49,3],[-66,-58,-36,-28,3],[132,148,-34,-30,3]];
+const MOUNT=[[70,100,28,38,4],[-78,-66,-45,8,2],[-123,-106,35,58,3],[6,14,45,47.5,2],[36,42,6,13,2],[40,50,38,43,2],[-120,-112,58,66,3],[80,100,38,44,2]];
+const PEAKS=[[78,96,28,32,2],[-72,-68,-35,-14,1.5],[7,11,45.5,46.8,1]];
+const WET=[[95,155,-10,22,4],[-92,-77,7,20,3],[-80,-40,-15,8,5],[8,30,-6,6,4]];
+const CITIES=[[-10,30,36,58,4],[68,90,8,30,3],[104,122,22,40,3],[129,142,32,41,2],[-90,-70,28,45,3],[-123,-116,32,48,2],[-50,-35,-25,-5,3],[30,33,23,31,1.5],[2,10,4,10,2],[-104,-97,18,22,2],[35,45,30,42,3],[100,106,10,22,3],[150,154,-38,-27,1.5],[-60,-56,-36,-32,1.5],[34,60,50,60,4],[-80,-74,40,45,2]];
+
+const cls=new Uint8Array(TW*TH), city=new Uint8Array(TW*TH), cloud=new Uint8Array(TW*TH);
+(()=>{
+  for(let y=0;y<TH;y++){
+    const lat=90-(y+0.5)*180/TH, la=lat*Math.PI/180, alat=Math.abs(lat);
+    for(let x=0;x<TW;x++){
+      const lon=-180+(x+0.5)*360/TW, lo=lon*Math.PI/180;
+      const sx=Math.cos(la)*Math.sin(lo), sy=Math.sin(la), sz=Math.cos(la)*Math.cos(lo);
+      const i=y*TW+x;
+      const n=fbm(sx*4+11,sy*4,sz*4,5), n2=fbm(sx*9-3,sy*9+5,sz*9,4);
+      let c;
+      if(!land[i]){
+        const d=dist[i]+(n-0.5)*8;
+        c=d<2.2?C.COAST:d<5?C.SHALLOW:d<13?C.OCEAN:C.DEEP;
+        // arctic sea ice + antarctic pack ice
+        if(lat>76+(n-0.5)*10||lat<-68+(n-0.5)*8)c=C.SEAICE;
+      }else{
+        // inland lakes: tiny land-locked water spots from the mask are handled as land; add a few big lakes
+        const desert=boxScore(lon,lat,DESERTS)+(n-0.5)*0.7;
+        const mount=boxScore(lon,lat,MOUNT)+(n2-0.5)*0.8;
+        const peak=boxScore(lon,lat,PEAKS)+(n2-0.5)*0.6;
+        const steppe=boxScore(lon,lat,STEPPE)+(n-0.5)*0.5;
+        const wet=boxScore(lon,lat,WET)+(n-0.5)*0.5;
+        if(lat<-60) c=C.ICE;
+        else if(lon>-74&&lon<-11&&lat>59.5&&(lat>61.5||n>0.45)) c=(dist[i]<1||n2<0.32)&&lat<78?C.TUNDRA:C.ICE; // Greenland
+        else if(alat>74) c=n2>0.45?C.ICE:C.TUNDRA;
+        else if(peak>0.55) c=C.PEAK;
+        else if(mount>0.62) c=n2>0.66&&alat>25?C.PEAK:C.ROCK;
+        else if(alat>64) c=n2>0.6?C.TAIGA:C.TUNDRA;
+        else if(desert>0.5) c=boxScore(lon,lat,DUNES)*0.8+(n2-0.5)*1.6>0.35?C.DUNE:C.DESERT;
+        else if(desert>0.3) c=alat>25?C.STEPPE:C.SAVANNA;
+        else if(steppe>0.5) c=C.STEPPE;
+        else if(alat>50) c=n2>0.38?C.TAIGA:C.FOREST;
+        else if(alat>36) c=n2>0.5?C.FOREST:C.GRASS;
+        else if(alat>22) c=n2>0.58?C.FOREST:C.GRASS;
+        else if(alat>11) c=wet>0.45?C.JUNGLE:(n2>0.6?C.GRASS:C.SAVANNA);
+        else c=(lon>30&&lon<50&&lat>-12&&lat<8)?C.SAVANNA:(wet>0.2||n2>0.35?C.JUNGLE:C.SAVANNA);
+        // city lights
+        if(c!==C.ICE&&c!==C.PEAK){
+          const pop=boxScore(lon,lat,CITIES);
+          const spark=h3(x,y,7), clump=fbm(sx*22,sy*22,sz*22,3);
+          let v=pop*1.1+clump*0.9-0.95+(c===C.DESERT||c===C.DUNE?-0.6:0)+(c===C.TUNDRA?-0.5:0);
+          if(dist[i]===0&&y>0&&y<TH-1&&(!land[i-1]||!land[i+1]||!land[i-TW]||!land[i+TW]))v+=0.12; // coastal towns
+          if(spark<v*0.9) city[i]=v>0.55?3:v>0.3?2:1;
+          else if(spark>0.996&&alat<60) city[i]=1;
+        }
+      }
+      cls[i]=c;
+      // clouds: domain-warped fbm on the sphere, banded by latitude (ITCZ + storm tracks)
+      const wx=fbm(sx*2.2+5,sy*2.2,sz*2.2,3)-0.5, wy=fbm(sx*2.2,sy*2.2+9,sz*2.2,3)-0.5;
+      let cv=fbm(sx*3.6+wx*2.4,sy*5.2+wy*2.4,sz*3.6+wx*1.6,6);
+      const band=0.08*Math.exp(-(((lat-6)/7)**2))+0.07*Math.exp(-(((alat-55)/11)**2))-0.06*Math.exp(-(((alat-25)/7)**2));
+      cloud[i]=clamp((cv+band-0.33)*2.6,0,1)*255;
+    }
+  }
+})();
+
+// ---------- Canvas / scene ----------
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+let S=Math.max(2,Math.round(Math.min(innerWidth,innerHeight*1.6)/360)), W,H,img,buf,bg,stars=[];
+const L=(()=>{const v=[-0.9,0.2,0.3],m=Math.hypot(...v);return v.map(a=>a/m);})();
+const HV=(()=>{const v=[L[0],L[1],L[2]+1],m=Math.hypot(...v);return v.map(a=>a/m);})();
+let sunX,sunY;
+
+function resize(){
+  W=Math.ceil(innerWidth/S);H=Math.ceil(innerHeight/S);
+  cv.width=W;cv.height=H;cv.style.width=W*S+'px';cv.style.height=H*S+'px';
+  img=ctx.createImageData(W,H);buf=new Uint32Array(img.data.buffer);
+  buildBackground();
+}
+
+function buildBackground(){
+  bg=new Uint32Array(W*H);
+  const neb=[hex("#05040f"),hex("#0c0a24"),hex("#160f38"),hex("#24144d"),hex("#3a1a5c"),hex("#16305e")];
+  sunX=Math.round(W*0.07);sunY=Math.round(H*0.36);
+  const sc=Math.max(W,H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const u=x/sc*3.2,v=y/sc*3.2;
+    const warp=fbm(u*1.3,v*1.3,4.2,3);
+    let n=fbm(u+warp*1.4,v-warp,1.7,6);
+    // nebula streak running diagonally
+    const diag=Math.exp(-((((x/W)-(1-y/H)*0.9-0.12)*3.2)**2));
+    let val=clamp((n-0.38)*2.6,0,1)*(0.35+0.85*diag);
+    const blue=fbm(u*2+8,v*2,3.3,4)>0.56;
+    // glow around the sun
+    const sd=Math.hypot(x-sunX,y-sunY);
+    const glow=clamp(1-sd/(sc*0.28),0,1)**2;
+    let lvl=Math.floor(val*4+bay(x,y)*0.999);
+    let col=neb[clamp(lvl,0,4)];
+    if(blue&&lvl>=2)col=neb[5];
+    if(glow>0){const g=Math.floor(glow*3+bay(x,y)*0.999);
+      const gc=[hex("#05040f"),hex("#1d1426"),hex("#3a2230"),hex("#5e3530")][clamp(g,0,3)];
+      if(g>0)col=[Math.max(col[0],gc[0]),Math.max(col[1],gc[1]),Math.max(col[2],gc[2])];}
+    bg[y*W+x]=pack(col[0],col[1],col[2]);
+  }
+  // sun disc with pixel rings
+  const sr=Math.max(4,Math.round(Math.min(W,H)*0.035));
+  for(let y=-sr*3;y<=sr*3;y++)for(let x=-sr*3;x<=sr*3;x++){
+    const px=sunX+x,py=sunY+y;if(px<0||py<0||px>=W||py>=H)continue;
+    const d=Math.hypot(x,y)/sr;let c=null;
+    if(d<0.7)c="#fffdf0";else if(d<0.9)c="#fff2b8";else if(d<1)c="#ffd66b";
+    else if(d<1.25&&bay(px,py)<0.6)c="#ffb347";else if(d<1.6&&bay(px,py)<0.3)c="#c9673a";
+    else if(d<2.3&&bay(px,py)<0.1)c="#7a3a34";
+    // diagonal + cross rays
+    else if((Math.abs(x)<1||Math.abs(y)<1)&&d<3&&bay(px,py)<1.15-d/2.6)c=d<2?"#ffd66b":"#b25b34";
+    if(c){const h=hex(c);bg[py*W+px]=pack(h[0],h[1],h[2]);}
+  }
+  // stars
+  seed=99;stars=[];
+  const count=Math.floor(W*H/70);
+  for(let i=0;i<count;i++){
+    const r=rnd();
+    stars.push({x:(rnd()*W)|0,y:(rnd()*H)|0,b:r<0.7?0.35+rnd()*0.3:r<0.95?0.6+rnd()*0.3:1,
+      big:r>0.975,ph:rnd()*6.28,sp:0.6+rnd()*2.4,
+      tint:[[255,255,255],[190,210,255],[255,236,200],[255,200,190]][(rnd()*4)|0]});
+  }
+}
+
+// ---------- State ----------
+let rot=-1.2, spin=-0.11, t0=performance.now(), time=0, paused=false, showClouds=true;
+let drag=null, vel=0, shoot=null, cloudOff=0;
+const TILT=23.4*Math.PI/180, CT=Math.cos(TILT), ST=Math.sin(TILT);
+
+function put(x,y,c){if(x>=0&&y>=0&&x<W&&y<H)buf[y*W+x]=c;}
+
+function drawStars(){
+  for(const s of stars){
+    const tw=0.55+0.45*Math.sin(time*s.sp+s.ph);
+    const b=s.b*tw;
+    if(b<0.18)continue;
+    const k=b>0.75?1:b>0.45?0.7:0.42;
+    const c=pack(s.tint[0]*k,s.tint[1]*k,s.tint[2]*k);
+    put(s.x,s.y,c);
+    if(s.big&&b>0.6){const d=pack(s.tint[0]*0.45,s.tint[1]*0.45,s.tint[2]*0.55);
+      put(s.x+1,s.y,d);put(s.x-1,s.y,d);put(s.x,s.y+1,d);put(s.x,s.y-1,d);
+      if(b>0.85){put(s.x+2,s.y,d);put(s.x-2,s.y,d);put(s.x,s.y+2,d);put(s.x,s.y-2,d);}}
+  }
+}
+
+function drawShootingStar(dt){
+  if(!shoot&&Math.random()<dt*0.12){shoot={x:W*(0.3+Math.random()*0.7),y:-2,vx:-(60+Math.random()*50),vy:35+Math.random()*25,life:1};}
+  if(!shoot)return;
+  shoot.x+=shoot.vx*dt;shoot.y+=shoot.vy*dt;shoot.life-=dt*0.7;
+  const len=18,m=Math.hypot(shoot.vx,shoot.vy);
+  for(let i=0;i<len;i++){const f=1-i/len;
+    const x=Math.round(shoot.x-shoot.vx/m*i),y=Math.round(shoot.y-shoot.vy/m*i);
+    if(bay(x,y)<f*shoot.life*1.2){const v=f*shoot.life;put(x,y,pack(200*v+55,220*v+35,255*v));}}
+  if(shoot.life<=0||shoot.y>H||shoot.x<0)shoot=null;
+}
+
+function drawEarth(cx,cy,R){
+  const lon0=rot, coff=cloudOff;
+  const r2=R*R, atmW=Math.max(2.5,R*0.07), RO=R+atmW;
+  const y0=Math.max(0,Math.floor(cy-RO)),y1=Math.min(H-1,Math.ceil(cy+RO));
+  const x0=Math.max(0,Math.floor(cx-RO)),x1=Math.min(W-1,Math.ceil(cx+RO));
+  const TWO_PI=Math.PI*2;
+  for(let py=y0;py<=y1;py++){
+    const dy=(py+0.5-cy)/R;
+    for(let px=x0;px<=x1;px++){
+      const dx=(px+0.5-cx)/R, d2=dx*dx+dy*dy, b=bay(px,py);
+      if(d2>1){
+        // outer atmosphere halo
+        const d=Math.sqrt(d2), g=1-(d-1)*R/atmW;
+        if(g<=0)continue;
+        const lt=clamp((dx/d*L[0]-dy/d*L[1])*0.9+0.4,0,1);
+        const v=g*g*lt;
+        if(v>b*0.85+0.04){buf[py*W+px]=ATMO[v>0.55?5:v>0.3?4:3];}
+        continue;
+      }
+      const nx=dx, ny=-dy, nz=Math.sqrt(1-d2);
+      // undo axial tilt, then spherical coords
+      const wx=nx*CT+ny*ST, wy=-nx*ST+ny*CT;
+      const lat=Math.asin(clamp(wy,-1,1)), lonL=Math.atan2(wx,nz);
+      let u=((lonL+lon0)/TWO_PI+0.5); u-=Math.floor(u);
+      const ty=clamp(((0.5-lat/Math.PI)*TH)|0,0,TH-1), tx=(u*TW)|0;
+      const idx=ty*TW+tx, c=cls[idx];
+      const lam=nx*L[0]+ny*L[1]+nz*L[2];
+      const lit=clamp(lam*1.05+0.04,0,1);
+      let sh=Math.floor(Math.pow(lit,0.75)*(N_SH-1)+b*0.999); if(sh>N_SH-1)sh=N_SH-1;
+      let col;
+      // cloud lookup (clouds drift slowly relative to surface)
+      let cu=u+coff; cu-=Math.floor(cu);
+      const cidx=ty*TW+((cu*TW)|0);
+      const cvl=showClouds?cloud[cidx]:0;
+      // cloud shadow: sample toward the sun
+      let shadow=false;
+      if(showClouds&&lit>0.1){let su=cu-0.008;su-=Math.floor(su);const sy=clamp(ty+2,0,TH-1);shadow=cloud[sy*TW+((su*TW)|0)]>150;}
+      col=RAMPS[c][shadow&&sh>1?sh-1:sh];
+      // ocean specular glint
+      if(isWater(c)&&lit>0){
+        const sp=nx*HV[0]+ny*HV[1]+nz*HV[2], s=Math.pow(Math.max(sp,0),70);
+        if(s>0.5+b*0.45)col=GLINT[1];else if(s>0.12+b*0.35)col=GLINT[0];
+      }
+      // night side city lights
+      if(lam<0.1&&city[idx]){
+        const nf=clamp((0.1-lam)/0.2,0,1), cl=city[idx];
+        if(nf*(0.6+cl*0.25)>b)col=CITY[cl-1];
+      }
+      // clouds
+      if(cvl>155||(cvl>120&&b<(cvl-120)/40)){
+        let cs=sh;
+        if(cvl<175&&cs>0)cs--;
+        col=CLOUD[cs];
+        if(lam>-0.01&&lam<0.07&&b<0.4)col=DUSK;
+      }
+      // inner atmospheric rim
+      const rim=smooth(0.84,1,d2);
+      if(rim>0&&lit>0.02&&rim*0.7>b)col=ATMO[Math.min(N_SH-1,sh+(rim>0.8?1:0))];
+      buf[py*W+px]=col;
+    }
+  }
+}
+
+// moon: small cratered sphere
+const MOON=makeRamp("#b9b4ad"), MARIA=makeRamp("#7e7a78");
+const craters=[];seed=7;for(let i=0;i<14;i++){const a=rnd()*6.28,z=rnd()*2-1,r=Math.sqrt(1-z*z);craters.push([r*Math.cos(a),z,r*Math.sin(a),0.12+rnd()*0.22]);}
+function drawMoon(mx,my,mr,mrot){
+  const x0=Math.floor(mx-mr-1),x1=Math.ceil(mx+mr+1),y0=Math.floor(my-mr-1),y1=Math.ceil(my+mr+1);
+  const cr=Math.cos(mrot),sr=Math.sin(mrot);
+  for(let py=y0;py<=y1;py++)for(let px=x0;px<=x1;px++){
+    if(px<0||py<0||px>=W||py>=H)continue;
+    const dx=(px+0.5-mx)/mr,dy=(py+0.5-my)/mr,d2=dx*dx+dy*dy;if(d2>1)continue;
+    const nx=dx,ny=-dy,nz=Math.sqrt(1-d2),b=bay(px,py);
+    const lam=nx*L[0]+ny*L[1]+nz*L[2];
+    const lit=clamp(lam*1.05+0.02,0,1);
+    let sh=Math.min(N_SH-1,Math.floor(Math.pow(lit,0.8)*(N_SH-1)+b*0.999));
+    const wx=nx*cr+nz*sr,wz=-nx*sr+nz*cr;
+    const m=fbm(wx*2.2+3,ny*2.2,wz*2.2,3);
+    let ramp=m>0.56?MARIA:MOON;
+    for(const c of craters){const dd=Math.hypot(wx-c[0],ny-c[1],wz-c[2]);
+      if(dd<c[3]){ramp=MARIA;const rimv=dd>c[3]*0.72;sh=clamp(sh+(rimv?1:-1),0,N_SH-1);break;}}
+    buf[py*W+px]=ramp[sh];
+  }
+}
+
+// ---------- tiny 3x5 pixel font ----------
+const G={A:"010101111101101",B:"110101110101110",C:"011100100100011",D:"110101101101110",E:"111100110100111",F:"111100110100100",G:"011100101101011",H:"101101111101101",I:"111010010010111",J:"001001001101010",K:"101101110101101",L:"100100100100111",M:"101111111101101",N:"110101101101101",O:"010101101101010",P:"110101110100100",Q:"010101101110011",R:"110101110101101",S:"011100010001110",T:"111010010010010",U:"101101101101111",V:"101101101101010",W:"101101111111101",X:"101101010101101",Y:"101101010010010",Z:"111001010100111",
+"0":"111101101101111","1":"010110010010111","2":"110001010100111","3":"110001010001110","4":"101101111001001","5":"111100110001110","6":"011100111101111","7":"111001010010010","8":"111101111101111","9":"111101111001110",
+" ":"000000000000000",".":"000000000000010",":":"000010000010000","-":"000000111000000","+":"000010111010000","/":"001001010100100","[":"110100100100110","]":"011001001001011","*":"000000010000000"};
+function text(str,x,y,col,sc=1,shadow){
+  for(const ch of str){const g=G[ch]||G[" "];
+    for(let r=0;r<5;r++)for(let c=0;c<3;c++)if(g[r*3+c]==="1")
+      for(let a=0;a<sc;a++)for(let bb=0;bb<sc;bb++){
+        if(shadow)put(x+c*sc+a+sc,y+r*sc+bb+sc,shadow);
+        put(x+c*sc+a,y+r*sc+bb,col);}
+    x+=4*sc;}
+}
+const TXT1=pack(232,241,255),TXT2=pack(127,143,184),TXT3=pack(255,210,120),SHD=pack(8,6,20);
+
+// ---------- Loop ----------
+function frame(now){
+  const dt=Math.min(0.05,(now-t0)/1000);t0=now;
+  if(!paused){time+=dt;if(!drag){rot+=(spin+vel)*dt;vel*=Math.pow(0.12,dt);}cloudOff+=0.0035*dt;}
+  buf.set(bg);
+  drawStars();
+  drawShootingStar(paused?0:dt);
+  const R=Math.round(Math.min(W,H)*0.33), cx=Math.round(W*0.52), cy=Math.round(H*0.53);
+  const ma=time*0.16, mr=Math.max(3,Math.round(R*0.2));
+  const mx=cx+Math.cos(ma)*R*1.85, my=cy+Math.sin(ma)*R*0.42-Math.cos(ma)*R*0.12;
+  const front=Math.sin(ma)>0;
+  if(!front)drawMoon(mx,my,mr,time*0.05);
+  drawEarth(cx,cy,R);
+  if(front)drawMoon(mx,my,mr,time*0.05);
+  // HUD
+  const ts=H>170?2:1;
+  text("PLANET EARTH",4,4,TXT1,ts,SHD);
+  let lonC=(-rot*180/Math.PI)%360;if(lonC>180)lonC-=360;if(lonC<-180)lonC+=360;
+  lonC=-lonC;
+  text("VIEW LON "+Math.abs(lonC).toFixed(0)+(lonC>=0?"E":"W")+"   TILT 23.4",4,4+7*ts,TXT3,1,SHD);
+  text("DRAG SPIN * SPACE PAUSE * C CLOUDS * +/- PIXELS",4,H-8,TXT2,1,SHD);
+  ctx.putImageData(img,0,0);
+  requestAnimationFrame(frame);
+}
+
+// ---------- Input ----------
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,last:e.clientX,t:performance.now()};vel=0;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const R=Math.min(W,H)*0.33*S;
+  const dx=e.clientX-drag.last;rot-=dx/R;const nt=performance.now();
+  vel=-dx/R/Math.max(0.008,(nt-drag.t)/1000)-spin;drag.last=e.clientX;drag.t=nt;});
+const end=()=>{drag=null;vel=clamp(vel,-4,4);};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+addEventListener('keydown',e=>{
+  if(e.code==='Space'){paused=!paused;e.preventDefault();}
+  else if(e.key==='c'||e.key==='C')showClouds=!showClouds;
+  else if(e.key==='+'||e.key==='='){S=Math.max(1,S-1);resize();}
+  else if(e.key==='-'||e.key==='_'){S=Math.min(10,S+1);resize();}
+});
+addEventListener('resize',resize);
+resize();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

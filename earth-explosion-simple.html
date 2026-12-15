@@ -89,6 +89,24 @@ function title(str,y,sc,col,low){const w=str.length*6*sc-sc;let x=Math.round((W-
     for(let a=0;a<sc;a++)for(let b=0;b<sc;b++)put(x+c*sc+a,y+r*sc+b,r>=5?low:col);
     x+=6*sc;}}
 const TY=hex("#ffe23a"),TY2=hex("#d9a800"),TW1=hex("#f4f4f4"),TW2=hex("#bdbdc8");
+
+// word-by-word captions, timed to the narration (narration starts at 0.1s)
+const WORDS=[["WHAT",0.50,0],["IF",0.66,0],["EARTH",0.98,0],["SUDDENLY",1.46,1],["EXPLODED?",2.10,2]];
+function caption(T){if(T<0.5||T>3.25)return;
+  const cur=WORDS.filter(w=>w[1]<=T).pop();const chunk=cur[2];
+  const ws=WORDS.filter(w=>w[2]===chunk&&w[1]<=T);
+  const sc=chunk===0?2:3, y=chunk===0?236:232;
+  const full=WORDS.filter(w=>w[2]===chunk).map(w=>w[0]).join(" ");
+  let x=Math.round((W-(full.length*6*sc-sc))/2);
+  for(const w of ws){const col=w===cur?TY:TW1,low=w===cur?TY2:TW2;
+    word(w[0],x,y,sc,col,low);x+=(w[0].length+1)*6*sc;}}
+function word(str,x,y,sc,col,low){
+  for(const ch of str){const g=G5[ch];
+    for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(g[r*5+c]==="1")
+      for(let a=-1;a<=sc;a++)for(let b=-1;b<=sc+1;b++)put(x+c*sc+a,y+r*sc+b,[0,0,0]);
+    for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(g[r*5+c]==="1")
+      for(let a=0;a<sc;a++)for(let b=0;b<sc;b++)put(x+c*sc+a,y+r*sc+b,r>=5?low:col);
+    x+=6*sc;}}
 window.render=function(fr){
   const t=Math.max(0,fr/30-2.3);seed=1000+fr;
   buf.set(bg);
@@ -150,7 +168,7 @@ window.render=function(fr){
     if(te<0.2){const fl=te<0.07?1:1-(te-0.07)/0.13;
       for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(fl>=1||bay(x,y)<fl)buf[y*W+x]=pack(te<0.07?WHITE:hex("#fff3c4"));}
   }
-  title("WHAT IF EARTH",44,2,TW1,TW2);title("SUDDENLY",64,3,TY,TY2);title("EXPLODED?",92,2,TW1,TW2);
+  title("WHAT IF EARTH",44,2,TW1,TW2);title("SUDDENLY",64,3,TY,TY2);title("EXPLODED?",92,2,TW1,TW2);caption(fr/30);
   ctx.putImageData(img,0,0);
   return cv.toDataURL('image/png');
 };

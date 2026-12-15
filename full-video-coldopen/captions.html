@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>caps</title></head><body style="margin:0;background:transparent">
+<canvas id="c" width="1080" height="1920"></canvas><script>
+window.init=function(){
+const TL=window.TL,cv=document.getElementById('c'),ctx=cv.getContext('2d');
+// build 2-3 word chunks per line
+const chunks=[];
+for(const s of TL.scenes){let cur=[];const ws=s.words;
+  ws.forEach((w,i)=>{cur.push(w);const brk=/[.,?…!]$/.test(w.w)||cur.length===3||(cur.length===2&&(w.w.length+cur[0].w.length)>12);
+    if(brk||i===ws.length-1){chunks.push({words:cur,end:s.line_end+0.25});cur=[];}});}
+chunks.forEach((c,i)=>{const nx=chunks[i+1];c.start=c.words[0].t;c.stop=nx?Math.min(nx.words[0].t,c.end):c.end;});
+const Y=1400;
+window.render=function(fr){const T=fr/TL.fps;ctx.clearRect(0,0,1080,1920);
+  const c=chunks.find(c=>T>=c.start&&T<c.stop);
+  if(c){const cur=c.words.filter(w=>w.t<=T).pop();let size=118;
+    const words=c.words.map(w=>w.w.toUpperCase());
+    const meas=()=>{ctx.font=`800 ${size}px "Inter Display", Inter, sans-serif`;return words.map(w=>ctx.measureText(w).width);};
+    let ws=meas(),gap=()=>size*0.26;while(ws.reduce((a,b)=>a+b,0)+gap()*(ws.length-1)>1000){size-=6;ws=meas();}
+    let x=540-(ws.reduce((a,b)=>a+b,0)+gap()*(ws.length-1))/2;ctx.textBaseline='middle';ctx.lineJoin='round';ctx.textAlign='center';
+    c.words.forEach((w,i)=>{if(w.t>T){x+=ws[i]+gap();return;}const act=w===cur,age=T-w.t,pop=act?1+0.12*Math.max(0,1-age/0.12):1;
+      ctx.save();ctx.translate(x+ws[i]/2,Y);ctx.scale(pop,pop);ctx.lineWidth=size*0.17;ctx.strokeStyle='#000';ctx.strokeText(words[i],0,0);
+      ctx.fillStyle=act?'#ffe23a':'#ffffff';ctx.fillText(words[i],0,0);ctx.restore();x+=ws[i]+gap();});}
+  return cv.toDataURL('image/png');};
+return chunks.length;};
+document.fonts.load('800 100px "Inter Display"').then(()=>document.title='ready');
+</script></body></html>

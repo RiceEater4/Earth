@@ -128,7 +128,9 @@ const SC=[
    let sx=0,sy=0;const amp=te<0?clamp((te+0.6)/0.6,0,1)*2.5:Math.max(0,4*(1-te/0.7));if(amp>0){seed=fr*13;sx=Math.round((rnd()-0.5)*2*amp);sy=Math.round((rnd()-0.5)*2*amp);}
    const mx=EX.cx+EX.R+20+Math.max(0,te-0.15)**1.4*40,my=EX.cy+15-Math.max(0,te-0.15)**1.4*12;drawSphere(mx+sx,my+sy,6,t*0.2,moonPal,moonFeat);
    if(te<0)earthCracked(EX.cx+sx,EX.cy+bob+sy,clamp((te+0.6)/0.55,0,1),fr);else explosion(EX.cx+sx,EX.cy+bob+sy,te);
-   labelBox(S[0].label);},
+   const TY=hex("#ffe23a"),TY2=hex("#d9a800"),TW1=hex("#f4f4f4"),TW2=hex("#bdbdc8");
+   const tt=(str,y,sc,col,low)=>{const x=Math.round((W-tw(str,sc))/2);txt(str,x+1,y+1,sc,C.black);txt(str,x,y,sc,col,low);};
+   tt("WHAT IF EARTH",22,2,TW1,TW2);tt("SUDDENLY",42,3,TY,TY2);tt("EXPLODED?",70,2,TW1,TW2);},
  // 1 aftermath: debris field + pieces counter
  (t,lt,d,fr)=>{drawBG(t);const te=1.2+lt*0.22;explosion(EX.cx,EX.cy,Math.min(te,2.4),0.45);
    seed=21;for(let i=0;i<150;i++){const a=rnd()*6.283,sp=8+rnd()*40,x=EX.cx+Math.cos(a)*(sp*(lt+0.8)),y=EX.cy+Math.sin(a)*(sp*(lt+0.8))*0.9;

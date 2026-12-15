@@ -110,7 +110,7 @@ for i,s in enumerate(sc):
     if i==10:
         n=int(.5*d*SR); tt=np.arange(n)/SR; fr=f(79)*(1+.06*np.sin(2*np.pi*7*tt)); add(sfx,st,np.sin(2*np.pi*np.cumsum(fr)/SR)*.5*np.minimum(1,tt/.3),.2); zap(st+.5*d,st+.5*d+.3,84,60,.15)
     if i==11: [blip(st+.02+k*.07,m,.25,.08) for k,m in enumerate([83,88,95])]
-mix=nar+music+sfx
+mix=nar+music+sfx*0.4
 sf.write('mix_float.wav',np.stack([mix,mix],1).astype('float32'),SR,subtype='FLOAT')
 subprocess.run(['ffmpeg','-loglevel','error','-y','-i','mix_float.wav','-af','alimiter=limit=0.95:level=false','final.wav'],check=True)
 print('done; music talk/gap gains',round(g_talk,3),round(g_gap,3))

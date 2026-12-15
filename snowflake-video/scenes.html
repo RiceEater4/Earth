@@ -1,0 +1,261 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>full</title></head>
+<body style="margin:0;background:#000"><canvas id="c"></canvas><script>
+window.init=function(){
+const TL=window.TL;
+const LAND_B64="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6O//PwAAYP////8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/r///z/073z+//+fEwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGL///v9D/v////////w/AAAAAAAAAAAAAACAAwAAAAAAgAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8BwP83/v//////////AAAAAAAAAAAAAAByAHAAAAAAAPgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIj/7/c/B/D/////////ZwAAAAAAj/0/AAAAAAAAAAAAAADcPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwA+D/+NwD//////////w8AAAAAAP4PAAAAAAAAAAAAAAAAgD8LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgA/48/Hy/x/+//////////8DAAAAAAAd5wAAAAAAAAAAAAAAAADAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAHAoAHuP8B8P//////////TQAAAAAA4MMHAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAHAACAAfx/APj//////////z8AAAAAAMAAAAAAAAAAAAABAAAAAAH/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8ODigHPUBYADAr/////////8BAAAAAAAAAAAAAAAAAID8AQAAAADg//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAwPDjQxzjgT8AAADg////////DwAAAAAAAAAAAAAAAAD4AwAAAAD/////AwAAAPp7AAAAAAAAAAAAAAAAAAAAAACADwCA5/9/AAAAgP///////wsAAAAAAAAAAAAAAAAAPwAAAAD4/////wAAAACwBDwAAAAAAAAAAAAAAAAAAID/AQAAAAAAAAAAAID///////8GAAAAAAAAAAAAAAAAwAcAAAAA+P///48BAAAAgAEAAAAAAAAAAAAAAAAAAACA/w8ABz9/PO4DAAAA/v////+PBwAAAAAAAAAAAAAAAOABABAY+P/////4/4E/AAAPAAAAAAAAAAAAAAAAAAAAwH++ycM+E94/AAAAAP///////wEAAAAAAAAAAAAAAAB4AAB8BPn//////////wAAAQAAAAAAAAAAAAAAAAAAAOCf/78HPgLf/z8AAAD+/////38AAAAAAAAAAAAAAAAAfgAAfITn/////////38AgH8eAAAAAAD4////////////+AcA8HfwgQAA+P//HwAAAAAI/v///////////////wv//8A4QAAAAAAAAAAADwgAwP////9/AAAA8H8AAAAAAACe/x8AH/7//z8AALz/////zwEAAAAAAAAAqQYAAACAAkB//L//////////////////BwAAAAAAAP7//x8AQE4A/v//gB8A3Pz/AAAY//////8AAAAAAAAAyP8DAAAAADCAf/7//////////////////weAGAAAAAD/////h/f/f8D/fnA8gA/1/wEAgP////8PAAAAAAAAAP3//wEAYADAH37+////////////////////f/h//P8HAAAAAAAAAABAPP6fhzjwP4D//08AAAAA/v///////78AAADAP/5nEAADQgAAAAAAAAAAAAAAAAAAAAAAAMD/PwAAAAAAAAAA8HfAvwAM+CMA+v8PAAAA/P////////8fAAAAAH4cAAAAAAMAAAAAAAAAAAAAAAAAAAAAAACA/38AAAAAAAAAAAAAAAAAAPD/AcD/BwAAAP//////////DwAAIAB4DgAAAMABAAAAAAAAAAAAAAAAAAAAAAAAAOGfCwAAAAAAAAAAAAAAAGD8f4AB/y8AAID////+/////wcAAAADbAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAALgAwAAAAAAAAAAAAAAAAAh/3+Ah/8PAAD4/38E8P////8DAAcA/gEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAB/j/////////////////7wP+/yEAwP8/AAAA/x8AAAAA/n/4/zH+////////////////////HwAAAAAAAAAIAAIA+P///////////////+cPDP8HAID/PwAAAP4HAAAAgP8//P/H////////////////////////////////PwAgAPj////////////////QEAS8BwCA/z8AAAB4AAAAAND/D////////////////////////////////////z8AAMD///////////////8/AAQA+AgAAP8fAAAAAAAAAAD8/8P///////////////////////////////////9/AADg////////////////DwBA3oADAAD8DwAAAAAAQAAA///B//////////////////////////////////7/AwAA8P///////////////wcAAPwDCAAA/A8AAAAAAAAAgP//gP//////////////////////////////f3D+fwAAAKD//x7///////////8DAAD+HwAAAMgHAAAAAAAAAID//8H//////////////////////////////z8Q/w8AAADM/39/+P//////////AQAA/B8AAAAABwAAAAAAAAAA/v8DBvz///////////////////////////8PwBcAAAAAAPwfAwD8/////////wEAAP4fGAAAAAAAAAAAAAAAgP//A/z///////////////////////////8OH/AAAAAAAACkPgAAsP////////8HAAD/f34AAAAAAAAAAAAAAAAf/wD+//////////////////////////8DAAB4AAAAAAAAAE8AAMD9////////DwAA/L9/AAAAAAAAAAAAQAMAAP+A+P//////////////////////////AAAAPgAAAAAAAIBxAACA/P///////x8AAPj//wAAAAAAAAAAACAfAEB+hPn/////////////////////////PwAAgH8AAAAAAABgAAAAAPf/////////AwD4//8AAAAAAAAAAAAADwBw/MD//////////////////////////x8AAMD/AAAAAAAANAAAAADU/////////w8A+P//AwAAAAAAAAAAgB4AMA/A//////////////////////////8HAADgPwAAAAAAABsAAAAAzP//////////A/7//wcAAAAAAAAAAGA+AHABwP//////////////////////////AQAA4D8AAAAAAAAAAAAAAID//////////4f///8/AAAAAAAAAADweAAggPP//////////////////////////wcAAOAPAAAAAAAEAAAAAACI/v////////8H////dwAAAAAAAAAAfPAA8O/////////////////////////////vAADABwAAAAAAAAAAAAAAEP//////////H/////8BAAAAAAAAAHj8AP///////////////////////////////w0AwAMAAAAAAAAAAAAAAAD8/////////w//////AQAAAAAAAAB8/MP///////////////////////////////8NAMABAAAAEAAAAAAAAAAA9P////////8f/////wAAAAAAAAAADPzh////////////////////////////////DQCAAQAAAAAAAAAAAAAAAPj//////////////48BAAAAAAAAAAD8+f///////////////////////////////wwAAAAAAAAAAAAAAAAAAAD8/////////////6fHAAAAAAAAAAAABfz///////////////////////////////8cACAAAAAAAAAAAAAAAAAAMP////////////9gwAAAAAAAAAAAACD/////////////////////////////////HAAAAAAAAAAAAAAAAAAAAMD+//////////8/H+AHAAAAAAAAAADA/////////////////////////////////wQAAAAAAAAAAAAAAAAAAACA/P//////////3w/wDwAAAAAAAAAA/P///////////////////////////////38EAAAAAAAAAAAAAAAAAAAAgP////////////8PABwAAAAAAAAAAOD///////////////////////////////8/BAAAAAAAAAAAAAAAAAAAAAD////////////7HwIQAAAAAAAAAADg////////j/9/8P//////////////////HwwAAAAAAAAAAAAAAAAAAAAA/////////////x8EAAAAAAAAAAAAwP//////B8P/H/j//////////////////w8AIAAAAAAAAAAAAAAAAAAAAP/////////////HAQAAAAAAAAAAAMD///n//8P7/wf2//////////////////8HAggAAAAAAAAAAAAAAAAAAAD/////////////OAAAAAAAAAAAAADA///h//8Bwf8D/v//////////////////AwQAAAAAAAAAAAAAAAAAAACA////////////HwwAAAAAAAAAAAAAwP/P4///AQD/B////////////////////wE+AAAAAAAAAAAAAAAAAAAAgP///////////w8AAAAAAAAAAAAA+P8fgQ///wAA/g/+/////////////////3cAfgAAAAAAAAAAAAAAAAAAAID///////////8HAAAAAAAAAAAAAPj/DzAP/H8AAPgP+P////////////////8DgA0AAAAAAAAAAAAAAAAAAACA////////////HwAAAAAAAAAAAAD4/w8QfvD/wAP4H+D/////////////////AYABAAAAAAAAAAAAAAAAAAAAgP///////////wAAAAAAAAAAAAAA8P8DAPDw/+8f/D/A/////////////////wAAAAAAAAAAAAAAAAAAAAAAAID//////////38AAAAAAAAAAAAAAPj/ATDg8hL+////+P//////////////z38AgAMAAAAAAAAAAAAAAAAAAAAA//////////9/AAAAAAAAAAAAAAD4/xAwwPDh////P/D//////////////2McAIADAAAAAAAAAAAAAAAAAAAAAP//////////NwAAAAAAAAAAAAAA+P8AEIDA4f///z/g/////////////38APACAAwAAAAAAAAAAAAAAAAAAAAD+/////////xMAAAAAAAAAAAAAAPh/AAAAAOP///8/4P////////////9/AHwAwAEAAAAAAAAAAAAAAAAAAAAA/P////////8HAAAAAAAAAAAAAAD4fwAAPICB////P+D//////////////wnwAOABAAAAAAAAAAAAAAAAAAAAAPj/////////DwAAAAAAAAAAAAAAgB8A9jAAAf/////w//////////////8f4AD0AAAAAAAAAAAAAAAAAAAAAAD4/////////w8AAAAAAAAAAAAAAIAA/n8AAIDE+P//////////////////D/Ag/AAAAAAAAAAAAAAAAAAAAAAA8P////////8LAAAAAAAAAAAAAACAwf//AAAAAPj//////////////////wPwoP8AAAAAAAAAAAAAAAAAAAAAAPD/////////BwAAAAAAAAAAAAAAgP//fwAAAMD4//////////////////8DMPA7AAAAAAAAAAAAAAAAAAAAAACA/////////wEAAAAAAAAAAAAAAMD//z8AAAAA+P//////////////////BwBcAwAAAAAAAAAAAAAAAAAAAAAAgP7//////38AAAAAAAAAAAAAAADw////AAAAAPz//////////////////w8ANgAAAAAAAAAAAAAAAAAAAAAAAAD+//////8/AAAAAAAAAAAAAAAA+P///w/AAQD8//////////////////8PAAQAAAAAAAAAAAAAAAAAAAAAAAAA/P//////HwAAAAAAAAAAAAAAAPj///8/8AcA/v//////////////////HwAGAAAAAAAAAAAAAAAAAAAAAAAAAJz//////w8AAAAAAAAAAAAAAAD8////f+B/GP7//////////////////x8AAgAAAAAAAAAAAAAAAAAAAAAAAACY//////8PAAAAAAAAAAAAAAAA/P/////z//////////////////////8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAGP////uBDgAAAAAAAAAAAAAAAPz///////////+f////////////////PwAAAAAAAAAAAAAAAAAAAAAAAAAAACD///8BABwAAAAAAAAAAAAAAAD+////////v/3/D////////////////x8AAAAAAAAAAAAAAAAAAAAAAAAAAABA/v9/AAAcAAAAAAAAAAAAAAAA/////////////x/+//////////////8fAAAAAAAAAAAAAAAAAAAAAAAAAAAA0Pj/PwAAPAAAAAAAAAAAAABA4P///////////P8f/P//////////////DwAAAAAAAAAAAAAAAAAAAAAAAAAAAMDx/z8AADgAAAAAAAAAAAAAAOD///////////j/f/D+/////////////wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4/8fAAAwAAAAAAAAAAAAAADw///////////x/38A/v////////////8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOL/PwAAMAAAAAAAAAAAAAAA+P//////////8f9/gfz/////////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAADG/x8AAAAAAAAAAAAAAAAAAPj//////////+P//8EAgP///////////xEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhP8fAAAAAgAAAAAAAAAAAAD8///////////D///hAQD///////////8YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAj/HwAAAAAAAAAAAAAAAAAA/v//////////h////w8A/v////////8/GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/h8AAD4AAAAAAAAAAAAAAP7//////////4f///8PAPT/////////HQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwfAADhAQAAAAAAAAAAAAD///////////8P////HwD8////+////wEAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAD8PwAMAAcAAAAAAAAAAAAA////////////H////w8A+P//D/j//zEAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAA/D+ADwAOAAAAAAAAAAAAAP///////////x////8HAAD//w/4//8QAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAPx/gA8APAEAAAAAAAAAAAD+//////////8f/v//AwCA//8H4P9/IAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAD4f4AHEAAeAAAAAAAAAAAA/v//////////H/z//wMAAP//AeD/PxgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P/RBwBAfgAAAAAAAAAAAP7//////////z/4//8BAAD//wDA/z8YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID//wcADgQAAAAAAAAAAAD+//////////9/+P//AAAA/38AwP9/AAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8DAAAAAAAAAAAAAAAA/v//////////f/D/fwAAAP8fAMD//wAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/AwAAAAAAAAAAAAAAAP7////////////g/wcAAAD/HwDA/f8BADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA+OsAAAAAAAAAAAAAAAD/////////////4P8DAAAA/gMAAPj/AwAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/AwAAAAAAAAAAAEAA/////////////+H/AAAAAP4DAAD4/wcAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/wMAAAAAAAAAAAAAAP/////////////nPwAAAAD8AwAA+P8HABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAD/////////////zw8AAAAA/AMAAPD/BwCQAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AQAAAAAAAAAAAAAA/////////////98AAAAAAPwDAAAw/w8AEAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AEABAAAAAAAAAAAAP////////////8/AAAAAAD4AwAAMPwHALACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOABAAMAAAAAAAAAAAD4////////////H4ABAAAA+AEAADD4BwAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAeB/AAAAAAAAAAAA+P///////////z/4AQAAAPADAAAQ8AMA4AIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAPg+3cBAAAAAAAAAPD//////////////wAAAADwAQAAEOAAAAICAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH8Pv/AQAAAAAAAADg//////////////8AAAAA4AQAABBgAADBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbvv//wEAAAAAAAAA4P//////////////AAAAAGAEAAAwIACAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADD+//8PAAAAAAAAAMD/////////////fwAAAAAADAAAcAAAAMAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAg/v//HwAAAAAAAADA/////////////38AAAAAAAwAAGAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPz//z8AAAAAAAAAAP////////////8/AAAAAAAMAADAAQBAIAsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8//9/AgAAAAAAAAD8/4H/////////PwAAAAAABAAAgAMAYBAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P///x8AAAAAAAAA+HcA/////////x8AAAAAAAAAgIEHAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPz///8/AAAAAAAAADAAAO////////8PAAAAAAAAAACPBwD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8////fwAAAAAAAAAAAADA////////BwAAAAAAAAAAjgcAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P///38AAAAAAAAAAAAAwP///////wMAAAAAAAAAADwHAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////AAAAAAAAAAAAAMD///////8BAAAAAAAAAAB4DoD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////wEAAAAAAAAAAADA////////AAAAAAAAAAAA8A3I/wAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA//////8BAAAAAAAAAAAAwP//////fwAAAAAAAAAAAOQX+P8xYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP//////AAAAAAAAAAAAAOL//////x8AAAAAAAAAAADgA/h/hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAMD/////fwcAAAAAAAAAAADg//////8fAAAAAAAAAAAAwA/4fwQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg//////8/AAAAAAAAAAAA4P//////DwAAAAAAAAAAAJAP8H9kAHgCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P///////AEAAAAAAAAAAOD//////wcAAAAAAAAAAACAX/AfHAJwHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKD///////8FAAAAAAAAAADA//////8DAAAAAAAAAAAAAD/gPx4AYPwAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/////////wAAAAAAAAAAgP//////AQAAAAAAAAAAAAB/gB822OP+BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P////////8BAAAAAAAAAAD//////wEAAAAAAAAAAAAAfAAINACg/z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/////////AwAAAAAAAAAA/v////8AAAAAAAAAAAAAAHgAACQAAPx/AAMAAAAAAAAAAAAAAAAAAAAAAAAAAADg/////////z8AAAAAAAAAAP7/////AQAAAAAAAAAAAABwAAAkAADwf4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P////////8/AAAAAAAAAAD8////fwAAAAAAAAAAAAAAAAEAAACA4P9zEAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD/////////PwAAAAAAAAAA/P////8AAAAAAAAAAAAAAMBjAAAAAOD/AyAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/////////z8AAAAAAAAAAPz/////AAAAAAAAAAAAAACA/wAAAADA/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP////////8/AAAAAAAAAAD4/////wAAAAAAAAAAAAAAAOAHAAAA0A8HgAQAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////PwAAAAAAAAAA+P////8AAAAAAAAAAAAAAAAA4D0MAAAPBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////x8AAAAAAAAAAPj/////AAAAAAAAAAAAAAAAAAAGAwAAAE4ACAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7///////8fAAAAAAAAAAD4/////wEAAAAAAAAAAAAAAAAAiAEAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+////////BwAAAAAAAAAA8P////8DAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P///////wcAAAAAAAAAAPD/////IwAAAAAAAAAAAAAAAAAAAAYABAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj///////8DAAAAAAAAAAD4/////wMAAAAAAAAAAAAAAAAAAAD8BQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4////////AQAAAAAAAAAA/P////8DQAAAAAAAAAAAAAAAAAAA/gMOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P///////wEAAAAAAAAAAPz/////A3AAAAAAAAAAAAAAAAAAAP4BDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD///////8BAAAAAAAAAAD8/////wNwAAAAAAAAAAAAAAAAADj/AT4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg////////AQAAAAAAAAAA/v////8D+AAAAAAAAAAAAAAAAAD8/wF+AAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAwP///////wEAAAAAAAAAAP7/////Af4AAAAAAAAAAAAAAAAA/v8DfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////8AAAAAAAAAAAD+/////4B/AAAAAAAAAAAAAAAAwAAAsIEAAAAAAIACAAAAAAAAAAAAAAAAAAAAAAAA/P//////AAAAAAAAAAAA/v///z+APwAAAAAAAAAAAAAAAED//z//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj//////wAAAAAAAAAAAP7///8fgD8AAAAAAAAAAAAAAADA/////wAAAAAAMAABAAAAAAAAAAAAAAAAAAAAAADw/////38AAAAAAAAAAAD+////D4A/AAAAAAAAAAAAAAAA4P////8AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAA8P//////AAAAAAAAAAAA/P///wOAPwAAAAAAAAAAAAAAAOD/////AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/////fwAAAAAAAAAAAPj///8BgB8AAAAAAAAAAAAAAAD+/////wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/////z8AAAAAAAAAAAD4////A4AfAAAAAAAAAAAAAADA//////8PAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P////8/AAAAAAAAAAAA8P///wPAHwAAAAAAAAAAAAAA8P//////DwAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/////HwAAAAAAAAAAAPD///8DwA8AAAAAAAAAAAAAAPj//////x8AABAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/////w8AAAAAAAAAAADg////B8APAAAAAAAAAAAAAAD8//////8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P////8AAAAAAAAAAAAA4P///wPADwAAAAAAAAAAAAAA/P//////fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD///8fAAAAAAAAAAAAAOD///8DwAcAAAAAAAAAAAAAAP7///////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw////DwAAAAAAAAAAAADg////AYAHAAAAAAAAAAAAAAD8////////AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+P///wcAAAAAAAAAAAAA4P//fwAAAAAAAAAAAAAAAAAA/v///////wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD///8HAAAAAAAAAAAAAOD//38AAAAAAAAAAAAAAAAAAPz///////8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4////BwAAAAAAAAAAAADA//9/AAAAAAAAAAAAAAAAAAD8////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+P///wcAAAAAAAAAAAAAwP//PwAAAAAAAAAAAAAAAAAA/P///////wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj///8HAAAAAAAAAAAAAID//z8AAAAAAAAAAAAAAAAAAPj///////8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8////AQAAAAAAAAAAAAAA//8fAAAAAAAAAAAAAAAAAAD4////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+P///wEAAAAAAAAAAAAAAP//DwAAAAAAAAAAAAAAAAAA+P///////wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPz//38AAAAAAAAAAAAAAAD+/wcAAAAAAAAAAAAAAAAAAPD///////8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8//+/AAAAAAAAAAAAAAAA/v8HAAAAAAAAAAAAAAAAAADw////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P//PwAAAAAAAAAAAAAAAPz/AQAAAAAAAAAAAAAAAAAA4P8/4P///wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPz//x8AAAAAAAAAAAAAAAD8/wAAAAAAAAAAAAAAAAAAAPD/A4D///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8//8fAAAAAAAAAAAAAAAA/H8AAAAAAAAAAAAAAAAAAADw/wAA9/9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P//DwAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAAAAAAAA8AMAAPP/fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7/PwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAADo/z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P8/AAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAA//9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/PwAAAIACAAAAAAAAAAAAAAAAAAAAAAAAAP//fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/x8AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAID//38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8fAAAAACIAAAAAAAAAAAAAAAAAAAAAAACA//8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADcAQAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAP9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAACA/38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAgP8nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAYAAACgAgAAAAAAAAAAAAAAAAAAAAAAAAD/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAHAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAA/z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAQP8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAEAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAD/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAABA/gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAcAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAHAAAAAAAAAAAAAAAAAAAAAAAAAOD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAwAAAAAAAAAAAAAAAAAAAAAAAADw/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGD/AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4D8ANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADcAwAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAJD/4AcADP4PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAABg/wcAAAAA/f/////n8v///z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAA/////wUA+P//////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmAAAAAAAAAAAAAAAAAAAAAAAA+P////8HAP///////////////38IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOvgAAAAAAAAAAAAAAAAAAAACAA/7/////B8D//////////////////wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAwvH8AAAAAAAAAAAAAAAAAQAAAgP///////wH///////////////////8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAYHj/AgAAAAAAAAAAAACAf/7HBv7///////+D////////////////////3x8AAAAAAAAAAAAAAAAAAAAAAAAAAIB+/wEAAAAAAAAAgOZf////////////////wf//////////////////////AQAAAAAAAAAAAAAAAAAAwE8AAABAeP4DAAAAAAAAAAD///////////////////D//////////////////////wMAAAAAAAAAAAAAAAAAACAAQAIAAAD/AwAAAAAAAADg/////////////////3/+//////////////////////8DAAAAAAAAAAAAABgAAAAA/P9/8CD//wAAAAAAAAAA/v////////////////////////////////////////87AgAAAAAAAAAAAADADmIAAP////////8BAAAAAAAABPz/////////////////////////////////////////BwAAAAAAAAAAAMB///+/BwD+//////+/AAAAAAAAAMD/////////////////////////////////////////fwAAAAAAAAAAALH/////////////////HwAAAAAAAAD8//////////////////////////////////////////8AAAAAAAAAAHD+////////////////PwAAAAAAAAD///////////////////////////////////////////9/AAAAAAAAAAAU/v//////////////BwAAAAAAAAD4////////////////////////////////////////////fwAAAAAAAID/8/////////////////8AAAAAAACA//////////////////////////////////////////////8hAAAAAAAA8P////////////////8DAAEAAP4D4P//////////////////////////////////////////////DwAAAADAB+D///////////////8PADwAAAD/A6D/////////////////////////////////////////////HwAAAAAAADgA4P///////////////wcABgaA/wcAGMD//////////////////////////////////////////wcAAAAAAAAAAPz///////////////8fAPwH+A8AAPz///////////////////////////////////////////8PAAAAAAAAAP7///////////////////8AAAAAwP//////////////////////////////////////////////HwAAAAAAAEDw////////////////////AwAACPj///////////////////////////////////////////////8AAAAAAAAAwP///////////////////38A////////////////////////////////////////////////////DwAAAOA/AP//////////////////////8P///////////////////////////////////////////////////38AAAAAgP///////////////////////////////////////////////////////////////////////////////wcAAP4fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",TW=512,TH=256;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, ease=t=>1-(1-clamp(t,0,1))**3;
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const pk=c=>(255<<24)|((c[2]|0)<<16)|((c[1]|0)<<8)|(c[0]|0);
+const mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+let seed=11;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+0.5)/16),bay=(x,y)=>BAY[(y&3)*4+(x&3)];
+function h3(x,y,z){let n=(x*374761393+y*668265263+z*1274126177)|0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;}
+function noise3(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
+ const a=lerp(lerp(h3(xi,yi,zi),h3(xi+1,yi,zi),u),lerp(h3(xi,yi+1,zi),h3(xi+1,yi+1,zi),u),v),b=lerp(lerp(h3(xi,yi,zi+1),h3(xi+1,yi,zi+1),u),lerp(h3(xi,yi+1,zi+1),h3(xi+1,yi+1,zi+1),u),v);return lerp(a,b,w);}
+// land mask (blobby)
+const bin=atob(LAND_B64);let f=new Float32Array(TW*TH);for(let i=0;i<TW*TH;i++)f[i]=(bin.charCodeAt(i>>3)>>(i&7))&1;
+function blur(a,r){const o=new Float32Array(TW*TH),t=new Float32Array(TW*TH);
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){let s=0;for(let k=-r;k<=r;k++)s+=a[y*TW+(x+k+TW)%TW];t[y*TW+x]=s/(2*r+1);}
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){let s=0;for(let k=-r;k<=r;k++)s+=t[clamp(y+k,0,TH-1)*TW+x];o[y*TW+x]=s/(2*r+1);}return o;}
+f=blur(blur(f,4),3);const land=new Uint8Array(TW*TH);for(let i=0;i<TW*TH;i++)land[i]=f[i]>0.4?1:0;
+// canvas
+const W=180,H=320,cv=document.getElementById('c'),ctx=cv.getContext('2d');cv.width=W;cv.height=H;
+const img=ctx.createImageData(W,H),buf=new Uint32Array(img.data.buffer);
+const put=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<W&&y<H)buf[y*W+x]=typeof c==='number'?c:pk(c);};
+const rect=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)put(x+i,y+j,c);};
+const disc=(cx,cy,r,fn)=>{for(let y=Math.floor(-r);y<=r;y++)for(let x=Math.floor(-r);x<=r;x++){const d2=(x*x+y*y)/(r*r);if(d2<=1){const c=fn(x/r,y/r,d2,cx+x,cy+y);if(c)put(cx+x,cy+y,c);}}};
+const C={bg:hex("#0b0e1c"),ocean:hex("#3a9ff0"),land:hex("#2fbf3a"),ice:hex("#e8f0ff"),night:hex("#1a2a5a"),nland:hex("#1f3560"),
+ white:hex("#ffffff"),grey:hex("#9a98ad"),dgrey:hex("#3b3a5e"),lgrey:hex("#d9d7e3"),yel:hex("#ffe23a"),yel2:hex("#d9a800"),
+ org:hex("#ff8a1f"),red:hex("#e0303a"),black:[0,0,0],star2:hex("#8e8cc4")};
+const FIRE=["#fffbe6","#ffe866","#ffb02e","#ff6a1f","#d6301e","#7a1830","#3a1a45"].map(hex);
+// ---- 5x7 font
+const G={A:"01110100011000111111100011000110001",B:"11110100011000111110100011000111110",C:"01110100011000010000100001000101110",D:"11110100011000110001100011000111110",E:"11111100001000011110100001000011111",F:"11111100001000011110100001000010000",G:"01110100011000010111100011000101111",H:"10001100011000111111100011000110001",I:"01110001000010000100001000010001110",J:"00111000100001000010000101001001100",K:"10001100101010011000101001001010001",L:"10000100001000010000100001000011111",M:"10001110111010110101100011000110001",N:"10001110011010110011100011000110001",O:"01110100011000110001100011000101110",P:"11110100011000111110100001000010000",Q:"01110100011000110001101011001001101",R:"11110100011000111110101001001010001",S:"01111100001000001110000010000111110",T:"11111001000010000100001000010000100",U:"10001100011000110001100011000101110",V:"10001100011000110001100010101000100",W:"10001100011000110101101011101110001",X:"10001100010101000100010101000110001",Y:"10001100010101000100001000010000100",Z:"11111000010001000100010001000011111",
+"0":"01110100011001110101110011000101110","1":"00100011000010000100001000010001110","2":"01110100010000100010001000100011111","3":"11110000010000101110000010000111110","4":"00010001100101010010111110001000010","5":"11111100001111000001000011000101110","6":"00110010001000011110100011000101110","7":"11111000010001000100010000100001000","8":"01110100011000101110100011000101110","9":"01110100011000101111000010001001100",
+".":"00000000000000000000000000110001100",",":"00000000000000000000011000010001000",":":"00000011000110000000011000110000000","/":"00001000100001000100010000100010000","-":"00000000000000011111000000000000000","+":"00000001000010011111001000010000000","%":"11001110100001000100010000101110011","°":"01100100100110000000000000000000000","=":"00000000001111100000111110000000000","?":"01110100010000100010001000000000100","!":"00100001000010000100001000000000100","*":"00000100010101000100010101000100000",">":"00000010000010000010001000100000000","@":"01110100011011110101101111000001110","'":"00100001000100000000000000000000000","^":"00100010101000100000000000000000000"," ":"00000000000000000000000000000000000"};
+function txt(s,x,y,sc,col,low,outline,adv){for(const ch of s){const g=G[ch]||G[" "];
+  if(outline)for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(g[r*5+c]==="1")for(let a=-1;a<=sc;a++)for(let b=-1;b<=sc;b++)put(x+c*sc+a,y+r*sc+b,outline);
+  for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(g[r*5+c]==="1")for(let a=0;a<sc;a++)for(let b=0;b<sc;b++)put(x+c*sc+a,y+r*sc+b,(low&&r>=5)?low:col);
+  x+=adv||6*sc;}}
+const tw=(s,sc)=>s.length*6*sc-sc;
+const ctxt=(s,y,sc,col,low,ol)=>txt(s,Math.round((W-tw(s,sc))/2),y,sc,col,low,ol);
+function labelBox(s){const sc=tw(s,2)<=156?2:1,w=tw(s,sc)+12,h=7*sc+10,x=Math.round((W-w)/2),y=10;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const n=(i<2&&j<2)||(i>=w-2&&j<2)||(i<2&&j>=h-2)||(i>=w-2&&j>=h-2);if(n)continue;
+    const edge=i===0||j===0||i===w-1||j===h-1||(i===1&&(j<3||j>h-4))||(i===w-2&&(j<3||j>h-4));put(x+i,y+j,edge?C.white:C.black);}
+  // notch corners
+  put(x+2,y+1,C.white);put(x+1,y+2,C.white);put(x+w-3,y+1,C.white);put(x+w-2,y+2,C.white);put(x+2,y+h-2,C.white);put(x+1,y+h-3,C.white);put(x+w-3,y+h-2,C.white);put(x+w-2,y+h-3,C.white);
+  txt(s,x+6,y+5,sc,C.white);}
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");
+function counter(lbl,val,y,col){ctxt(lbl,y,1,C.star2,null,C.black);ctxt(val,y+10,2,col||C.yel,C.yel2,C.black);}
+// ---- stars
+seed=3;const stars=[];for(let i=0;i<90;i++)stars.push([(rnd()*W)|0,(rnd()*H)|0,rnd()*6.28,0.5+rnd()*2.5,rnd()<0.12]);
+function drawBG(t,col){buf.fill(pk(col||C.bg));for(const s of stars){const b=0.5+0.5*Math.sin(t*s[3]+s[2]);if(b<0.25)continue;
+  const c=b>0.75?C.white:C.star2;put(s[0],s[1],c);if(s[4]&&b>0.7){put(s[0]+1,s[1],C.star2);put(s[0]-1,s[1],C.star2);put(s[0],s[1]+1,C.star2);put(s[0],s[1]-1,C.star2);}}}
+// ---- planets
+function drawEarth(cx,cy,R,rot,L){L=L||[-0.95,0.05,0.3];const m=Math.hypot(...L);L=L.map(v=>v/m);const CT=Math.cos(0.3),ST=Math.sin(0.3);
+  disc(cx,cy,R,(dx,dy,d2,px,py)=>{const nx=dx,ny=-dy,nz=Math.sqrt(1-d2),wx=nx*CT+ny*ST,wy=-nx*ST+ny*CT;
+    const lat=Math.asin(clamp(wy,-1,1));let u=(Math.atan2(wx,nz)+rot)/(2*Math.PI)+0.5;u-=Math.floor(u);
+    const ty=clamp(((0.5-lat/Math.PI)*TH)|0,0,TH-1),i=ty*TW+((u*TW)|0);
+    const kind=Math.abs(lat*57.3)>64?2:land[i]?1:0,lam=nx*L[0]+ny*L[1]+nz*L[2];
+    const day=[C.ocean,C.land,C.ice][kind],night=kind===1?C.nland:C.night;
+    return lam>0.12?day:lam>-0.06?(((px+py)&1)?day:night):night;});}
+function drawSphere(cx,cy,R,rot,pal,feat,L){L=L||[-0.9,0.25,0.35];const m=Math.hypot(...L);L=L.map(v=>v/m);
+  disc(cx,cy,R,(dx,dy,d2,px,py)=>{const nx=dx,ny=-dy,nz=Math.sqrt(1-d2);const ca=Math.cos(rot),sa=Math.sin(rot),wx=nx*ca+nz*sa,wz=-nx*sa+nz*ca;
+    const lam=nx*L[0]+ny*L[1]+nz*L[2];const k=feat?feat(wx,ny,wz):0;const day=pal[k],night=pal[pal.length-1];
+    return lam>0.15?day:lam>-0.05?(((px+py)&1)?day:night):night;});}
+const moonPal=[C.lgrey,C.grey,hex("#2a2946")];
+const moonFeat=(x,y,z)=>noise3(x*2.5+3,y*2.5,z*2.5)>0.58?1:0;
+function drawSun(cx,cy,R,t){
+  for(let y=-R*2;y<=R*2;y++)for(let x=-R*2;x<=R*2;x++){const d=Math.hypot(x,y)/R;if(d>2)continue;
+    const a=Math.atan2(y,x),ray=0.5+0.5*Math.sin(a*12+t*1.5);let c=null;
+    if(d<0.75)c="#fff6c8";else if(d<0.92)c="#ffe066";else if(d<1)c="#ffb02e";
+    else if(d<1.25&&bay(cx+x,cy+y)<0.6*ray+0.15)c="#ff8a1f";else if(d<1.6&&bay(cx+x,cy+y)<0.3*ray)c="#c9502a";else if(d<2&&bay(cx+x,cy+y)<0.12*ray)c="#6a2a3a";
+    if(c)put(cx+x,cy+y,hex(c));}}
+// ---- explosion (shared with the short)
+const EX={R:34,cx:90,cy:118};
+const NF=14,seeds=[];seed=5;for(let i=0;i<NF;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*EX.R*0.95;seeds.push([Math.cos(a)*r,Math.sin(a)*r]);}
+const frags=seeds.map(([sx,sy])=>{const d=Math.hypot(sx,sy)||1,sp=55+rnd()*75;return {vx:sx/d*sp+(rnd()-0.5)*30,vy:sy/d*sp+(rnd()-0.5)*30-8,px:[]};});
+const earthPix=[];
+{const L=(()=>{const v=[-0.95,0.05,0.3],m=Math.hypot(...v);return v.map(a=>a/m);})(),R=EX.R,CT=Math.cos(0.3),ST=Math.sin(0.3),rot=0.5;
+ for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const dx=(x+0.5)/R,dy=(y+0.5)/R,d2=dx*dx+dy*dy;if(d2>1)continue;
+  const nx=dx,ny=-dy,nz=Math.sqrt(1-d2),wx=nx*CT+ny*ST,wy=-nx*ST+ny*CT,lat=Math.asin(clamp(wy,-1,1));let u=(Math.atan2(wx,nz)+rot)/(2*Math.PI)+0.5;u-=Math.floor(u);
+  const ty=clamp(((0.5-lat/Math.PI)*TH)|0,0,TH-1),i=ty*TW+((u*TW)|0),kind=Math.abs(lat*57.3)>64?2:land[i]?1:0,lam=nx*L[0]+ny*L[1]+nz*L[2];
+  const day=[C.ocean,C.land,C.ice][kind],night=kind===1?C.nland:C.night;const c=lam>0.12?day:lam>-0.06?(((x+y)&1)?day:night):night;
+  let b1=1e9,b2=1e9,id=0;for(let k=0;k<NF;k++){const q=(x-seeds[k][0])**2+(y-seeds[k][1])**2;if(q<b1){b2=b1;b1=q;id=k;}else if(q<b2)b2=q;}
+  const p={x,y,c,edge:Math.sqrt(b2)-Math.sqrt(b1),r:Math.hypot(x,y)/R};earthPix.push(p);frags[id].px.push(p);}}
+seed=77;const sparks=[];for(let i=0;i<160;i++){const a=rnd()*6.283,s=50+rnd()*170;sparks.push({x:Math.cos(a)*rnd()*20,y:Math.sin(a)*rnd()*20,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:0.5+rnd()*1.4});}
+const HOT=hex("#ff7a2a");
+function earthCracked(ex,ey,k,fr){for(const p of earthPix){let c=p.c;if(p.edge<1.3&&p.r<k*1.15)c=((fr+p.x+p.y)&1)?C.yel:C.org;put(ex+p.x,ey+p.y,c);}}
+function explosion(ex,ey,te,fragScale){fragScale=fragScale||1;
+  const g=1-Math.exp(-te*3.2),fade=clamp((te-0.5)/1.6,0,1),FR=EX.R*(0.5+1.25*g);
+  if(fade<1)for(let y=-FR-2;y<=FR+2;y++)for(let x=-FR-2;x<=FR+2;x++){const an=Math.atan2(y,x),n=0.06*Math.sin(an*7+te*3)+0.04*Math.sin(an*13-te*5);
+    const d=Math.hypot(x,y)/FR+n;if(d>1.02)continue;const px=ex+x,py=ey+y;let k=Math.floor(d*5+fade*4+bay(px,py)*0.9);if(k>6)continue;if(d>0.96&&bay(px,py)>0.5)continue;put(px,py,FIRE[clamp(k,0,6)]);}
+  const sr=EX.R*0.9+te*170;if(te<1.6)for(let a=0;a<900;a++){const an=a/900*6.283;for(let k=0;k<3;k++){const rr=sr-k,px=Math.round(ex+Math.cos(an)*rr),py=Math.round(ey+Math.sin(an)*rr*0.92);if(bay(px,py)<1-te/1.6)put(px,py,k===0?C.white:hex("#9fd8ff"));}}
+  const cool=clamp(te/1.6,0,1);
+  for(const fg of frags){const ox=fg.vx*te*fragScale,oy=(fg.vy*te+18*te*te)*fragScale;for(const p of fg.px){let c=mix(p.c,hex("#2a1c3a"),cool*0.55);if(p.edge<3)c=mix(HOT,hex("#5a2a3a"),cool);put(ex+p.x+ox,ey+p.y+oy,c);}}
+  for(const s of sparks){if(te>s.life)continue;const a=te/s.life,x=ex+s.x+s.vx*te,y=ey+s.y+s.vy*te+30*te*te;put(x,y,a<0.3?FIRE[1]:a<0.6?FIRE[2]:a<0.85?FIRE[3]:FIRE[4]);}
+  if(te<0.2){const fl=te<0.07?1:1-(te-0.07)/0.13;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(fl>=1||bay(x,y)<fl)buf[y*W+x]=pk(te<0.07?C.white:hex("#fff3c4"));}}
+// ---- sprites
+function iss(x0,y0,t){const Z=2,P=put;const put2=(x,y,c)=>{for(let a=0;a<Z;a++)for(let b=0;b<Z;b++)P(x0+(x-x0)*Z+a,y0+(y-y0)*Z+b,c);};const rect2=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)put2(x+i,y+j,c);};let x=Math.round(x0),y=Math.round(y0);x0=x;y0=y;{const put=put2,rect=rect2;
+  rect(x-26,y,52,1,C.grey);                             // truss
+  for(const s of [-24,-16,10,18]){for(let j=-8;j<=8;j++)for(let i=0;i<6;i++){if(j===0)continue;put(x+s+i,y+j,(i===0||j%3===0)?hex("#1d3a6a"):hex("#3f6fd8"));}}
+  rect(x-5,y-2,10,5,C.lgrey);rect(x-3,y-4,6,9,C.white);rect(x-1,y-6,2,3,C.grey);put(x+6,y+1,((t*3|0)&1)?C.red:C.dgrey);}}
+function probe(x,y,t){x=Math.round(x);y=Math.round(y);
+  rect(x-2,y-2,5,5,hex("#c8a24a"));put(x,y,hex("#fff2b0"));
+  for(let i=3;i<11;i++)for(let j=-2;j<=2;j++){put(x+i,y+j,(j===0)?hex("#1d3a6a"):hex("#3f6fd8"));put(x-i,y+j,(j===0)?hex("#1d3a6a"):hex("#3f6fd8"));}
+  if((t*8|0)%2)put(x-3,y+3,hex("#7ad7ff"));}
+function ufo(x,y,t){x=Math.round(x);y=Math.round(y);
+  disc(x,y-4,6,(dx,dy)=>dy<0.2?(dx<-0.3&&dy<-0.4?hex("#c8ffe0"):hex("#5ef08a")):null);
+  for(let j=0;j<5;j++){const w=16-Math.abs(j-1)*3;rect(x-w,y-1+j,2*w+1,1,j<2?C.lgrey:C.grey);}
+  for(let i=-12;i<=12;i+=6)put(x+i,y+2,((t*6+i/6)|0)%2?C.yel:C.red);}
+function rock(cx,cy,r,rot,pal,seedv){
+  for(let y=-r*1.4;y<=r*1.4;y++)for(let x=-r*1.4;x<=r*1.4;x++){const a=Math.atan2(y,x)+rot,d=Math.hypot(x,y);
+    const rr=r*(0.78+0.3*noise3(Math.cos(a)*1.6+seedv,Math.sin(a)*1.6,seedv));if(d>rr)continue;
+    const lit=(-x*0.8-y*0.5)/rr;const n=noise3((x*Math.cos(rot)-y*Math.sin(rot))*0.25+seedv,(x*Math.sin(rot)+y*Math.cos(rot))*0.25,1);
+    let k=lit>0.35?0:lit>-0.2?1:2;if(n>0.62&&k<2)k++;put(cx+x,cy+y,pal[k]);}}
+// ---- glitch transition
+function glitch(fr,amt){seed=fr*97+5;const copy=buf.slice();
+  for(let b=0;b<8*amt;b++){const y0=(rnd()*H)|0,h=2+(rnd()*14|0),dx=((rnd()-0.5)*40*amt)|0;
+    for(let y=y0;y<Math.min(H,y0+h);y++)for(let x=0;x<W;x++){const sx=clamp(x-dx,0,W-1),c=copy[y*W+sx];buf[y*W+x]=b%3===0?((c&0xff00ff00)|((c&0xff)<<16)|((c>>16)&0xff)):c;}}
+  for(let y=0;y<H;y+=1)if(rnd()<0.04*amt)for(let x=0;x<W;x++)buf[y*W+x]=pk(rnd()<0.5?[255,40,140]:[40,240,255]);}
+function paletteMap(){const P=[hex("#14001f"),hex("#4a1170"),hex("#c42d8f"),hex("#ff5fae"),hex("#5ff3ff")];
+  for(let i=0;i<W*H;i++){const c=buf[i],l=((c&255)*0.3+((c>>8)&255)*0.55+((c>>16)&255)*0.15)/255;buf[i]=pk(P[clamp(Math.floor(l*4.99),0,4)]);}}
+
+// ================= SCENES =================
+const S=TL.scenes;
+// ---- snowflake earth
+const SQ3=0.8660254;
+function flakeIn(lx,ly,R,k,hub){
+  if(Math.max(Math.abs(lx),Math.abs(lx*0.5+ly*SQ3),Math.abs(lx*0.5-ly*SQ3))<hub*SQ3||Math.hypot(lx,ly)<hub*0.92)return 1;
+  if(k<=0.01)return 0;const d=Math.hypot(lx,ly);let a=Math.atan2(ly,lx)+Math.PI/2;const P=Math.PI/3;a=((a%P)+P)%P;if(a>P/2)a-=P;
+  const px=d*Math.cos(a),py=Math.abs(d*Math.sin(a)),L=R*k,w=R*0.085;
+  if(px>=0&&px<=L&&py<=w*(1-0.35*px/R))return 1;
+  if(Math.hypot(px-L,py)<R*0.11*Math.min(1,k*1.5))return 1;
+  for(const [s,bl] of [[0.42,0.27],[0.68,0.18]]){if(L<=s*R)continue;const len=Math.min(bl*R,(L-s*R)*1.3);
+    const tt=clamp(((px-s*R)*0.5+py*SQ3)/len,0,1);if(Math.hypot(px-(s*R+0.5*tt*len),py-SQ3*tt*len)<R*0.06)return 1;}
+  return 0;}
+const ROCK=[hex("#8a8098"),hex("#5e5670"),hex("#3a3450")],ICEN=hex("#6c7bb0");
+function drawFlake(cx,cy,R,rot,k,o){o=o||{};const hub=o.hub!=null?o.hub:R*0.3,r=Math.ceil(R*1.15+3),ca=Math.cos(-rot),sa=Math.sin(-rot);
+  const W2=2*r+1,m=new Uint8Array(W2*W2);cx=Math.round(cx);cy=Math.round(cy);
+  for(let y=-r;y<=r;y++){const sy=cy+y;if(sy<0||sy>=H)continue;for(let x=-r;x<=r;x++){const sx=cx+x;if(sx<0||sx>=W)continue;
+    const lx=x*ca-y*sa,ly=x*sa+y*ca;m[(y+r)*W2+x+r]=flakeIn(lx,ly,R,k,hub);}}
+  for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){if(!m[(y+r)*W2+x+r])continue;const lx=x*ca-y*sa,ly=x*sa+y*ca,d=Math.hypot(lx,ly);
+    let kind;
+    if(o.barren)kind=d>R*0.78?2:3;
+    else if(o.ocean!=null)kind=d<hub*o.ocean?0:d>R*0.8?2:1;
+    else{const tx=(((lx/R)*0.33*TW+TW*0.58)|0+TW*4)%TW,ty=clamp(((ly/R)*0.33*TH+TH*0.45)|0,0,TH-1);kind=d>R*0.8?2:land[ty*TW+tx]?1:0;}
+    const lam=-(x/R)*0.9-(y/R)*0.35+0.3+(o.lo||0);
+    let day=[C.ocean,C.land,C.ice,ROCK[0]][kind],night=[C.night,C.nland,ICEN,ROCK[2]][kind];
+    if(kind===3&&noise3(lx*0.15,ly*0.15,2)>0.6){day=ROCK[1];}
+    const edgeUL=x>-r&&y>-r&&!m[(y+r-1)*W2+x+r-1],edgeDR=x<r&&y<r&&!m[(y+r+1)*W2+x+r+1];
+    let c=lam>0.1?day:lam>-0.06?(((cx+x+cy+y)&1)?day:night):night;
+    if(edgeUL&&lam>0)c=mix(c,C.white,0.45);else if(edgeDR)c=mix(c,[0,0,0],0.35);
+    put(cx+x,cy+y,c);}}
+function sparkle(x,y,s,c){put(x,y,c);for(let i=1;i<=s;i++){put(x+i,y,c);put(x-i,y,c);put(x,y+i,c);put(x,y-i,c);}}
+function dude(x,y,fr,walk,col){x=Math.round(x);y=Math.round(y);const sk=hex("#ffcf9e");col=col||C.red;
+  rect(x-1,y-9,3,3,sk);rect(x-1,y-6,3,4,col);put(x-2,y-5,col);put(x+2,y-5,col);
+  const ph=walk?((fr>>2)&1):0;put(x-1,y-2,C.dgrey);put(x+1,y-2,C.dgrey);put(x-1-ph,y-1,C.dgrey);put(x+1+ph,y-1,C.dgrey);}
+function arrow(x0,y0,x1,y1,c){const n=Math.ceil(Math.hypot(x1-x0,y1-y0));for(let i=0;i<=n;i++){const q=i/n;put(x0+(x1-x0)*q,y0+(y1-y0)*q,c);put(x0+(x1-x0)*q,y0+(y1-y0)*q+1,c);}
+  const a=Math.atan2(y1-y0,x1-x0);for(const s of[-1,1])for(let i=1;i<5;i++)put(x1-Math.cos(a+s*0.6)*i,y1-Math.sin(a+s*0.6)*i,c);}
+function nh(x,y,t){x=Math.round(x);y=Math.round(y);disc(x-4,y,5,(dx,dy)=>dx<-0.3?C.lgrey:C.white);rect(x-1,y-3,7,6,hex("#c8a24a"));rect(x,y-2,5,4,hex("#e8c46a"));
+  rect(x+6,y+2,7,2,C.grey);put(x+12,y+2,C.dgrey);if((t*4|0)%2)put(x+2,y-4,C.red);}
+function arrokoth(cx,cy,t,s){s=s||1;const pal=[hex("#d27d55"),hex("#a35a40"),hex("#6a3838"),hex("#2a1a24")];
+  rock(cx,cy+12*s,17*s,t*0.15,pal,2.1);rock(cx+1,cy-12*s,11*s,t*0.15+1,pal,5.3);}
+const wordT=(i,pre)=>{const w=S[i].words.find(w=>w.w.toLowerCase().startsWith(pre));return w?w.t:S[i].start;};
+const SC=[
+ // 0 hook: Earth -> snowflake on "snowflake"
+ (t,lt,d,fr)=>{drawBG(t);const hk=TL.hook,te=t-hk;let sx=0,sy=0;
+   const amp=te<0?clamp((te+0.5)/0.5,0,1)*2:Math.max(0,4*(1-te/0.6));if(amp>0){seed=fr*13;sx=Math.round((rnd()-0.5)*2*amp);sy=Math.round((rnd()-0.5)*2*amp);}
+   const cx=90+sx,cy=150+sy+Math.round(Math.sin(t*2)*1.5);
+   if(te<0)drawEarth(cx,cy,26,t*0.6);
+   else{const e=te<0.35?ease(te/0.35)*1.08:1.08-0.08*ease((te-0.35)/0.3);drawFlake(cx,cy,62,t*0.25,e,{hub:lerp(26,19,clamp(te/0.3,0,1))});
+     seed=41;for(let i=0;i<60;i++){const a=rnd()*6.283,sp=60+rnd()*120,l=0.4+rnd()*0.6;if(te>l)continue;const q=te/l;put(cx+Math.cos(a)*sp*te,cy+Math.sin(a)*sp*te,q<0.5?C.white:hex("#9fd8ff"));}
+     if(te<0.12)for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(bay(x,y)<1-te/0.12)buf[y*W+x]=pk(hex("#e8f6ff"));}
+   const TW1=hex("#f4f4f4"),TW2=hex("#bdbdc8");const tt=(str,y,sc,col,low,adv)=>{const x=Math.round((W-(adv?str.length*adv-2:tw(str,sc)))/2);txt(str,x+1,y+1,sc,C.black,null,null,adv);txt(str,x,y,sc,col,low,null,adv);};
+   tt("WHAT IF EARTH",16,2,TW1,TW2);tt("WAS A",35,2,TW1,TW2);tt("SNOWFLAKE?",55,3,C.yel,C.yel2,16);},
+ // 1 six arms
+ (t,lt,d,fr)=>{drawBG(t);const cx=90,cy=112+Math.round(Math.sin(t*2)*1.5),rot=t*0.25;drawFlake(cx,cy,56,rot,1);
+   const p=clamp((lt-0.3)/(d*0.7),0,1),n=Math.floor(6*ease(p)+1e-6);
+   for(let i=0;i<n;i++){const a=-Math.PI/2+i*Math.PI/3+rot,x=cx+Math.cos(a)*58,y=cy+Math.sin(a)*58;sparkle(x,y,((fr>>2)+i)%2?2:3,C.yel);}
+   labelBox(S[1].label);counter("ARMS",String(n),182);},
+ // 2 your weight: walking out along an arm
+ (t,lt,d,fr)=>{drawBG(t);
+   disc(-40,170,95,(dx,dy,d2,px,py)=>{const n=noise3(px*0.08,py*0.08,3)>0.55;const lam=-dx*0.5-dy*0.8;const c=n?C.ocean:C.land;return lam>-0.2?c:(((px+py)&1)?c:C.nland);});
+   for(let x=40;x<W;x++){const top=150+Math.round(Math.sin(x*0.07)*1);for(let y=top;y<top+26;y++){const dd=y-top;let c=dd<3?C.land:noise3(x*0.1,y*0.1,1)>0.55?hex("#7a5a40"):hex("#5e4636");if(x>160)c=dd<3?C.ice:hex("#9fb0d8");put(x,y,c);}}
+   const p=clamp(lt/(d*0.92),0,1),px=lerp(55,150,p);dude(px,150,fr,true,C.red);
+   arrow(px-4,140,px-22,145+0,C.yel);txt("G",px-30,132,1,C.yel,null,C.black);
+   const q=clamp((lt-d*0.45)/(d*0.45),0,1);labelBox(S[2].label);counter("YOUR WEIGHT",(70-52.5*ease(q)).toFixed(1)+" KG",182);},
+ // 3 the sky: six sunsets a day
+ (t,lt,d,fr)=>{drawBG(t);const cyc=d/6.4,k=Math.floor(lt/cyc),ph=(lt%cyc)/cyc,b=Math.max(0,Math.sin(ph*Math.PI));
+   for(let y=36;y<205;y++)for(let x=0;x<W;x++)if(bay(x,y)<b*0.9*((y-36)/170)**0.7)put(x,y,hex(y>150?"#7ec4f0":"#4a8fd8"));
+   drawSun(lerp(28,152,ph),150-Math.sin(ph*Math.PI)*92,9,t);
+   const wall=(x0,w,top,far)=>{for(let x=x0;x<x0+w;x++)for(let y=top;y<205;y++){const dx=(x-x0)/w;let c;
+       if(y<top+8)c=C.ice;else c=noise3(x*0.12,y*0.06,7)>0.55?hex("#7a5a40"):C.land;if(dx>0.6)c=(((x+y)&1)?mix(c,C.black,0.35):c);if(far)c=mix(c,hex("#2a3a6a"),0.5);put(x,y,c);}};
+   wall(64,6,168,1);wall(112,6,172,1);wall(-2,40,40,0);wall(142,40,36,0);
+   for(let y=205;y<H;y++)for(let x=0;x<W;x++)put(x,y,y<208?C.land:noise3(x*0.1,y*0.1,4)>0.5?hex("#239a2e"):C.land);
+   labelBox(S[3].label);counter("SUNSETS TODAY",String(Math.min(6,k)),182);},
+ // 4 oceans drain to the middle
+ (t,lt,d,fr)=>{drawBG(t);const cx=90,cy=112,rot=t*0.15,p=clamp((lt-0.4)/(d*0.8),0,1);drawFlake(cx,cy,56,rot,1,{ocean:ease(p)});
+   seed=8;for(let i=0;i<90;i++){const arm=i%6,a=-Math.PI/2+arm*Math.PI/3+rot,off=(rnd()-0.5)*5,sp=0.4+rnd()*0.5,r=56*(1-((rnd()+lt*sp)%1)*0.75);
+     if(r<17||p>0.98)continue;put(cx+Math.cos(a)*r-Math.sin(a)*off,cy+Math.sin(a)*r+Math.cos(a)*off,(i&1)?hex("#7ed0ff"):C.ocean);}
+   labelBox(S[4].label);counter("OCEANS DRAINED",Math.round(100*ease(p))+"%",182);},
+ // 5 tips: no air, 120C -> -170C
+ (t,lt,d,fr)=>{drawBG(t);const nt=clamp((lt-d*0.45)/(d*0.4),0,1);if(nt<0.6)drawSun(26-nt*30,56+nt*40,10,t);
+   drawFlake(90,400,300,Math.sin(t*0.6)*0.01,1,{barren:1,lo:0.15-1.3*ease(nt)});
+   if(nt>0.3){seed=12;for(let i=0;i<40;i++){const x=40+rnd()*100,y=90+rnd()*90;if((fr+i*3)%9<2)sparkle(x,y,1,C.white);}}
+   if(lt<d*0.4&&(fr>>3)%2)ctxt("NO AIR",58,1,C.white,null,C.black);
+   const v=lt<d*0.45?Math.round(120*ease(lt/(d*0.4))):Math.round(120-290*ease(nt));
+   labelBox(S[5].label);counter("TIP TEMPERATURE",(v>0?"+":"")+v+"°C",182,v<0?hex("#9fd8ff"):C.yel);},
+ // 6 space elevator
+ (t,lt,d,fr)=>{const p=clamp((lt-0.3)/(d*0.75),0,1),e=ease(p),s=e*620;
+   buf.fill(pk(C.bg));for(const st of stars){const y=(st[1]+s*0.35)%H;const b=0.5+0.5*Math.sin(t*st[3]+st[2]);if(b>0.25)put(st[0],y,b>0.75?C.white:C.star2);}
+   const base=232+s,tip=82-(620-s),ax=44;
+   drawEarth(51,base+80,85,t*0.2);
+   for(let y=Math.max(0,tip);y<Math.min(H,base);y++){const wy=y-s;for(let x=ax;x<ax+14;x++){let c=(y-tip)<10?C.ice:noise3(x*0.2,wy*0.05,9)>0.55?hex("#7a5a40"):C.land;if(x>ax+9)c=(((x+y)&1)?mix(c,C.black,0.4):c);put(x,y,c);}
+     if(((wy%70)+70)%70<1&&y>tip+20){for(let i=0;i<14;i++){put(ax-i,y-i,C.land);put(ax-i,y-i+1,C.land);put(ax+14+i,y-i,C.nland);put(ax+14+i,y-i+1,C.nland);}}}
+   if(tip>-10)disc(ax+7,tip,9,()=>C.ice);
+   if(p>0.85){const fl=Math.sin(t*2)*3;dude(ax+30,tip-4+fl,fr,false,C.yel);ctxt("WEEE!",tip-28>36?tip-28:40,1,C.white,null,C.black);}
+   labelBox(S[6].label);counter("ALTITUDE",fmt(36000*e)+" KM",182);},
+ // 7 collapse back into a ball
+ (t,lt,d,fr)=>{drawBG(t);const ct=wordT(7,"collapse")-S[7].start,q=clamp((lt-ct+0.3)/1.4,0,1),e=ease(q);
+   let sx=0,sy=0;const amp=lt<ct-0.3?clamp(lt/(ct),0,1)*1.5:4*(1-e);seed=fr*7;sx=Math.round((rnd()-0.5)*2*amp);sy=Math.round((rnd()-0.5)*2*amp);
+   const cx=90+sx,cy=112+sy;
+   if(e<0.97){drawFlake(cx,cy,56,t*0.1,1-e,{hub:lerp(17,30,e)});
+     seed=fr;for(let i=0;i<25;i++){const a=rnd()*6.283,r=rnd()*56*(1-e);if((fr+i)%3===0)put(cx+Math.cos(a)*r,cy+Math.sin(a)*r,i%2?C.yel:C.org);}}
+   else drawEarth(cx,cy,30,t*0.5);
+   if(q>0)for(let i=0;i<50;i++){seed=i*31;const a=rnd()*6.283,r0=30+rnd()*30,r=r0*(1-clamp(q*1.4-rnd()*0.3,0,1));if(r>30)put(cx+Math.cos(a)*r,cy+Math.sin(a)*r,[C.land,hex("#7a5a40"),C.ice][i%3]);}
+   labelBox(S[7].label);if(q<=0)counter("ROUNDS OUT OVER","600 KM",182);else counter("ARM LENGTH",fmt(36000*(1-e))+" KM",182);},
+ // 8 the twist
+ (t,lt,d,fr)=>{drawBG(t,hex("#1a0630"));drawFlake(90,150,48,t*0.8,1);const j=((fr>>1)%3)-1;
+   txt("?",90-15+j,44,6,C.white,null,C.black);paletteMap();labelBox(S[8].label);if(fr%7<2)glitch(fr,0.5);},
+ // 9 arrokoth
+ (t,lt,d,fr)=>{drawBG(t,hex("#06141a"));const ta=wordT(9,"arrokoth")-S[9].start,ts=wordT(9,"snowman")-S[9].start;
+   if(lt<ta-0.2){const z=clamp(lt/(ta),0,1);nh(lerp(-20,120,z),lerp(150,90,z)+Math.sin(t*2)*2,t);ctxt("NEW HORIZONS",44,1,C.white,null,C.black);
+     labelBox("JAN 1, 2019");counter("YEAR","2019",182);return;}
+   const z=clamp((lt-ta+0.2)/1.2,0,1);arrokoth(90,108,t,lerp(0.6,1.25,ease(z)));
+   const fz=clamp((lt-ta)/(d-ta),0,1);nh(lerp(40,200,fz),150-fz*30,t);
+   if(lt>ts){const k=clamp((lt-ts)/0.3,0,1);if(k<1||(fr>>3)%2)ctxt("SNOWMAN?!",44,2,C.white,null,C.black);}
+   labelBox(S[9].label);const dz=clamp((lt-ta)/(ts-ta),0,1);counter("DISTANCE",(6.6*ease(dz)).toFixed(1)+" BILLION KM",182);},
+ // 10 close enough
+ (t,lt,d,fr)=>{drawBG(t);const b1=Math.round(Math.sin(t*2)*2),b2=Math.round(Math.sin(t*2+1.5)*2);
+   drawFlake(48,120+b1,34,t*0.3,1);
+   const ax=132,ay=118+b2;arrokoth(ax,ay,0.3,1);
+   put(ax-3,ay-14,C.black);put(ax+3,ay-14,C.black);put(ax-3,ay-15,C.black);put(ax+3,ay-15,C.black);
+   for(let i=0;i<7;i++)put(ax+1+i,ay-11+(i>>2),C.org);put(ax+1,ay-10,C.org);
+   rect(ax-12,ay-4,25,3,C.red);rect(ax+6,ay-2,3,8,C.red);
+   const hp=clamp(lt/0.4,0,1);const hy=ay-30-Math.round((1-ease(hp))*40);rect(ax-9,hy+9,19,2,C.black);rect(ax-6,hy,13,10,C.black);rect(ax-6,hy+6,13,2,C.red);
+   txt("=",83,112,3,C.yel,C.yel2,C.black);
+   labelBox(S[10].label);},
+ // 11 outro hero shot
+ (t,lt,d,fr)=>{drawBG(t);drawFlake(90,118,54,t*0.35,1);
+   const pop=clamp(lt/0.15,0,1);ctxt("FOLLOW",14+Math.round((1-pop)*-20),4,C.yel,C.yel2,C.black);
+   if((lt*2.5|0)%2===0){rect(16,262,148,20,C.white);rect(17,263,146,18,C.black);put(30,282,C.white);put(29,283,C.white);put(28,284,C.white);
+     ctxt("COMMENT: WHAT'S NEXT?",269,1,C.white);}
+   rect(32,292,116,14,hex("#d9772a"));ctxt("@WHATIFDAILY000",296,1,C.white,null,hex("#7a3a10"));},
+];
+window.render=function(fr){const t=fr/TL.fps;let i=S.findIndex(s=>t>=s.start&&t<s.end);if(i<0)i=S.length-1;
+  const sc=S[i],lt=t-sc.start,d=sc.end-sc.start;SC[i](t,lt,d,fr);
+  const gf=Math.floor(lt*TL.fps);if(i>0&&gf<6)glitch(fr,1-gf/6);
+  ctx.putImageData(img,0,0);return cv.toDataURL('image/png');};
+return S.length;};
+document.title='ready';
+</script></body></html>

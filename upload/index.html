@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload kit: What if Earth suddenly exploded</title>
+<meta name="claude:search" content="An upload kit for a pixel-art space short video, with the ready-to-paste title and description each shown in a box with a Copy button. It has a dark starry background with yellow pixel-style headings. Like a copy-and-paste cheat sheet for posting a YouTube Short or TikTok.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0e1c;--card:#141935;--ink:#f4f4f8;--dim:#9da3c7;--yel:#ffe23a;--line:#2a3160}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 9%,#8e8cc4 50%,transparent 51%),
+  radial-gradient(1px 1px at 40% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 60%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 22% 88%,#8e8cc4 50%,transparent 51%),radial-gradient(1px 1px at 63% 35%,#8e8cc4 50%,transparent 51%)}
+main{max-width:720px;margin:0 auto;padding:40px 16px 56px}
+h1{font:400 clamp(18px,4.5vw,26px)/1.5 "Press Start 2P",monospace;color:var(--yel);margin:0 0 8px;text-shadow:3px 3px 0 #000}
+.sub{color:var(--dim);margin:0 0 28px}
+section{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:18px;margin-bottom:20px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+h2{font:400 13px/1.4 "Press Start 2P",monospace;margin:0;color:var(--ink)}
+.box{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0e1c;border:1px solid var(--line);border-radius:4px;padding:14px;font-size:16px}
+button{font:800 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:2px solid #000;border-radius:4px;background:var(--yel);color:#000;cursor:pointer;box-shadow:3px 3px 0 #000;flex:none}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.ok{background:#5ef08a}
+.count{color:var(--dim);font-size:13px;margin-top:8px}
+.all{width:100%;margin-top:4px}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>UPLOAD KIT</h1>
+  <p class="sub">What if Earth suddenly exploded: pixel-art short, 70 s</p>
+
+  <section>
+    <div class="head"><h2>TITLE</h2><button id="b-title" data-target="title">Copy</button></div>
+    <div class="box" id="title">What If Earth Suddenly Exploded? 💥 #shorts</div>
+    <div class="count" id="title-count"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>DESCRIPTION</h2><button id="b-desc" data-target="desc">Copy</button></div>
+    <div class="box" id="desc">What if Earth suddenly exploded? The Sun wouldn't even know for 8 minutes… and the Moon would drift off alone into space. Watch till the end for the real planet that might already have been smashed 👀 What should Earth be next? 👇
+
+#whatif #earth #explosion #asteroid #space #spacefacts #science #pixelart</div>
+  </section>
+
+  <button class="all" id="b-all" data-target="all">Copy title + description</button>
+</main>
+<script>
+{
+  const get=id=>document.getElementById(id).textContent;
+  const t=get('title');
+  document.getElementById('title-count').textContent=[...t].length+' / 100 characters';
+  async function copy(text){
+    try{await navigator.clipboard.writeText(text);return true;}
+    catch(e){
+      const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}
+      ta.remove();return ok;
+    }
+  }
+  document.querySelectorAll('button[data-target]').forEach(b=>{
+    const label=b.textContent;
+    b.addEventListener('click',async()=>{
+      const k=b.dataset.target;
+      const text=k==='all'?get('title')+'\n\n'+get('desc'):get(k);
+      const ok=await copy(text);
+      b.textContent=ok?'Copied!':'Select and copy';b.classList.toggle('ok',ok);
+      if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById(k==='all'?'desc':k));const s=getSelection();s.removeAllRanges();s.addRange(r);}
+      setTimeout(()=>{b.textContent=label;b.classList.remove('ok');},1600);
+    });
+  });
+}
+</script>
+</body>
+</html>

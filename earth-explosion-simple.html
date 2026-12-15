@@ -80,8 +80,17 @@ seed=55;const gifts=[];for(let i=0;i<7;i++){const a=-Math.PI/2+(rnd()-0.5)*5.5,s
 function drawGift(x,y,g){x=Math.round(x);y=Math.round(y);const s=g.s,h=s>>1;
   for(let j=0;j<s;j++)for(let i=0;i<s;i++){const rib=i===h||j===h;put(x+i-h,y+j-h,rib?g.rb:(i>s-3||j>s-3?mix(g.c,[0,0,0],0.3):g.c));}
   put(x-1,y-h-1,g.rb);put(x+1,y-h-1,g.rb);put(x-2,y-h-2,g.rb);put(x+2,y-h-2,g.rb);}
+
+const G5={W:"10001100011000110101101011101110001",H:"10001100011000111111100011000110001",A:"01110100011000111111100011000110001",T:"11111001000010000100001000010000100",I:"01110001000010000100001000010001110",F:"11111100001000011110100001000010000",E:"11111100001000011110100001000011111",R:"11110100011000111110101001001010001",S:"01111100001000001110000010000111110",U:"10001100011000110001100011000101110",D:"11110100011000110001100011000111110",N:"10001110011010110011100011000110001",L:"10000100001000010000100001000011111",Y:"10001100010101000100001000010000100",X:"10001100010101000100010101000110001",P:"11110100011000111110100001000010000",O:"01110100011000110001100011000101110","?":"01110100010000100010001000000000100"," ":"00000000000000000000000000000000000"};
+function title(str,y,sc,col,low){const w=str.length*6*sc-sc;let x=Math.round((W-w)/2);
+  for(const ch of str){const g=G5[ch];for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(g[r*5+c]==="1")
+    for(let a=0;a<sc;a++)for(let b=0;b<sc;b++){put(x+c*sc+a+1,y+r*sc+b+1,[0,0,0]);}
+    for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(g[r*5+c]==="1")
+    for(let a=0;a<sc;a++)for(let b=0;b<sc;b++)put(x+c*sc+a,y+r*sc+b,r>=5?low:col);
+    x+=6*sc;}}
+const TY=hex("#ffe23a"),TY2=hex("#d9a800"),TW1=hex("#f4f4f4"),TW2=hex("#bdbdc8");
 window.render=function(fr){
-  const t=fr/30;seed=1000+fr;
+  const t=Math.max(0,fr/30-2.3);seed=1000+fr;
   buf.set(bg);
   for(const s of starList){put(s[0],s[1],s[2]?STAR2:STAR);if(s[3]){put(s[0]+1,s[1],STAR2);put(s[0]-1,s[1],STAR2);put(s[0],s[1]+1,STAR2);put(s[0],s[1]-1,STAR2);}}
   // screen shake
@@ -141,6 +150,7 @@ window.render=function(fr){
     if(te<0.2){const fl=te<0.07?1:1-(te-0.07)/0.13;
       for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(fl>=1||bay(x,y)<fl)buf[y*W+x]=pack(te<0.07?WHITE:hex("#fff3c4"));}
   }
+  title("WHAT IF EARTH",44,2,TW1,TW2);title("SUDDENLY",64,3,TY,TY2);title("EXPLODED?",92,2,TW1,TW2);
   ctx.putImageData(img,0,0);
   return cv.toDataURL('image/png');
 };

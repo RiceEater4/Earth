@@ -168,7 +168,7 @@ window.render=function(fr){
     if(te<0.2){const fl=te<0.07?1:1-(te-0.07)/0.13;
       for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(fl>=1||bay(x,y)<fl)buf[y*W+x]=pack(te<0.07?WHITE:hex("#fff3c4"));}
   }
-  title("WHAT IF EARTH",44,2,TW1,TW2);title("SUDDENLY",64,3,TY,TY2);title("EXPLODED?",92,2,TW1,TW2);caption(fr/30);
+  title("WHAT IF EARTH",44,2,TW1,TW2);title("SUDDENLY",64,3,TY,TY2);title("EXPLODED?",92,2,TW1,TW2);
   ctx.putImageData(img,0,0);
   return cv.toDataURL('image/png');
 };

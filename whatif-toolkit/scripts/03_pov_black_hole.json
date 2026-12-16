@@ -1,0 +1,14 @@
+[
+  {"id": "hook",      "text": "P O V, you just fell into a black hole. And no, you can't turn back."},
+  {"id": "approach",  "text": "You're drifting toward Sagittarius A star, the monster at the center of our galaxy. It's four million times heavier than the Sun."},
+  {"id": "disk",      "text": "First, you see the disk. Gas whipping around it so fast, it's millions of degrees hot."},
+  {"id": "lensing",   "text": "Then space starts bending. Light curves around the hole, so you can see stars that are actually behind it."},
+  {"id": "photon",    "text": "Get closer, and light itself goes into orbit. Look to the side... and you could see the back of your own head."},
+  {"id": "friend",    "text": "Meanwhile, your friend watching from far away sees you slow down, turn red, and freeze at the edge, slowly fading away."},
+  {"id": "horizon",   "text": "But for you? Nothing happens. You cross the event horizon and don't even feel it."},
+  {"id": "noescape",  "text": "Now every direction points to the center. Turning around is like trying to go back to yesterday."},
+  {"id": "rear",      "text": "Behind you, the whole universe shrinks into one tiny circle of light."},
+  {"id": "spaghetti", "text": "You've got about a minute left. The pull on your feet gets way stronger than on your head, and you get stretched like a noodle. Scientists literally call it spaghettification."},
+  {"id": "center",    "text": "And what's at the very center? Nobody knows. Physics just... breaks."},
+  {"id": "outro",     "text": "Follow for more what ifs. And comment what I should fall into next."}
+]

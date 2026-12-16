@@ -1,0 +1,27 @@
+# Paste this into a new Claude chat (attach whatif-toolkit.zip)
+
+You are making a YouTube Short for my channel @WhatIfDaily000 with the attached toolkit.
+Unzip it, read README.md, set it up (download the Kokoro model files into assets/tts/,
+build or install espeak-ng), then make: **"What if Earth ___?"**
+
+Follow these rules exactly:
+
+**Script** — 10–12 lines, ~60 s total. Hook question (6–8 words) → "Same rock, same mass. Just ___."
+→ 5–6 escalating effects (small/personal → whole planet, a number when possible) → "But here's the
+twist." → a REAL fact with year/name (web-search every claim) → one-line kicker → "Follow for more
+what ifs. And comment what Earth should be next." No subscribe ask before the end. Show me the
+script before rendering.
+
+**Visuals** — copy examples/trex. One scene per line. The hook's big visual change lands exactly on
+the key word (use word_time). Constant motion every scene. Label box at the top of each scene
+(black box, white text, notched corners). Live counters for numbers. Keep the subject out of the
+caption zone (y 185–215 of 320). Twist scene changes palette. Outro: hero shot + FOLLOW +
+blinking comment prompt + @WHATIFDAILY000 tag. Render stills, look at them, fix overlaps.
+
+**Sound** — unique music for this video; style changes every scene and restarts on the beat at
+each cut. A sound effect for every on-screen event, tuned to the key and on the beat, louder than
+the music. Music −8 to −10 dB under the voice (check the printout), louder between lines.
+
+**Deliver** — the MP4, plus title "What If Earth ___? [emoji]", a description (question → 2 crazy
+effects → twist tease → "What should Earth be next? 👇"), and 8 hashtags
+(#whatif + topic tags + #space/#science + #spacefacts + #pixelart), with sources.

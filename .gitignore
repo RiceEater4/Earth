@@ -1,0 +1,8 @@
+whatif-toolkit/assets/tts/*.onnx
+whatif-toolkit/assets/tts/*.bin
+__pycache__/
+whatif-toolkit/examples/*/still_*.png
+whatif-toolkit/examples/*/vo_*.wav
+whatif-toolkit/examples/*/mix.wav
+whatif-toolkit/examples/*/video_noaudio.mp4
+whatif-toolkit/examples/trex/trex.mp4

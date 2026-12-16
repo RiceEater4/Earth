@@ -1,0 +1,13 @@
+[
+  {"id": "hook",    "text": "What if Jupiter just... vanished? The biggest planet in the solar system, gone."},
+  {"id": "delay",   "text": "On Earth, we wouldn't notice for over half an hour. That's how long Jupiter's last light takes to reach us."},
+  {"id": "sky",     "text": "Then, one of the brightest lights in our night sky just... blinks out."},
+  {"id": "size",    "text": "And that matters. Jupiter is more than twice as massive as every other planet combined."},
+  {"id": "moons",   "text": "Its nearly one hundred moons suddenly have nothing to orbit. Io, Europa and Ganymede all fly off into space."},
+  {"id": "io",      "text": "Io, the most volcanic world we know of, slowly goes quiet. Jupiter's gravity was squeezing it like a stress ball."},
+  {"id": "sun",     "text": "Even the Sun changes. Jupiter is so heavy, it makes the Sun wobble. Without it, the Sun almost stops moving."},
+  {"id": "trojans", "text": "Over ten thousand Trojan asteroids that travel with Jupiter lose their guide, and slowly spread out."},
+  {"id": "twist",   "text": "But here's the twist. Is this good or bad for Earth? Scientists still argue. Jupiter blocks some comets, but throws others right at us."},
+  {"id": "climate", "text": "And over hundreds of thousands of years, Earth's orbit would stretch differently, changing the rhythm of our ice ages."},
+  {"id": "outro",   "text": "Follow for more space what ifs. And comment which planet should vanish next."}
+]

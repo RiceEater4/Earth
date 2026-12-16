@@ -1,0 +1,14 @@
+[
+  {"id": "hook",    "text": "What if the Sun just... vanished? Right now."},
+  {"id": "delay",   "text": "For eight minutes and twenty seconds, nothing would happen. The Sun's last light is still racing toward us."},
+  {"id": "dark",    "text": "Then, darkness. Midday turns to night in an instant."},
+  {"id": "moon",    "text": "And the Moon? It disappears too. It only glows by reflecting sunlight."},
+  {"id": "orbit",   "text": "With no Sun to pull on it, Earth stops orbiting, and flies off in a straight line into deep space."},
+  {"id": "plants",  "text": "Plants can't make food anymore. Most die within weeks, though big trees could hang on much longer."},
+  {"id": "week",    "text": "After one week, the average temperature drops to minus eighteen degrees Celsius."},
+  {"id": "year",    "text": "After one year? Minus seventy three. The ocean surface freezes solid."},
+  {"id": "twist",   "text": "But here's the twist. Under that ice, the deep ocean stays liquid for millions of years, warmed by Earth's core."},
+  {"id": "vents",   "text": "Life around deep sea vents could keep going, like nothing ever happened."},
+  {"id": "humans",  "text": "And us? We'd have to live underground, or near volcanoes, running on Earth's own heat."},
+  {"id": "outro",   "text": "Follow for more space what ifs. And comment what I should make disappear next."}
+]

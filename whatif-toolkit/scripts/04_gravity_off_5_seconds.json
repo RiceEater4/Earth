@@ -1,0 +1,10 @@
+[
+  {"id": "hook",   "text": "You jump. And gravity switches off. Now you're not coming down."},
+  {"id": "drift",  "text": "Anything not bolted down starts drifting. Cars, dogs, your phone."},
+  {"id": "air",    "text": "The air above you starts rushing off toward space. Your ears pop."},
+  {"id": "ocean",  "text": "The oceans start rising, with nothing holding them down."},
+  {"id": "quake",  "text": "Deep underground, rock crushed by gravity springs loose. Earthquakes, everywhere."},
+  {"id": "back",   "text": "Then, five seconds later... it's back."},
+  {"id": "crash",  "text": "Everything comes crashing down. Including you, from four stories up."},
+  {"id": "loop",   "text": "So whatever you do, don't jump."}
+]

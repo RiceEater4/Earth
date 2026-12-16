@@ -6,3 +6,5 @@ whatif-toolkit/examples/*/vo_*.wav
 whatif-toolkit/examples/*/mix.wav
 whatif-toolkit/examples/*/video_noaudio.mp4
 whatif-toolkit/examples/trex/trex.mp4
+whatif-toolkit/examples/*/*.mp4
+whatif-toolkit/examples/*/timeline.json

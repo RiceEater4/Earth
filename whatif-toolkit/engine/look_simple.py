@@ -11,6 +11,27 @@ for k, v in dict(s_ocean=(58, 159, 240), s_land=(47, 191, 58), s_ice=(232, 240, 
                  s_pants=(59, 58, 94), s_dirt=(122, 90, 64), s_dirt2=(94, 70, 54), s_rim=(255, 255, 255)).items():
     C[k] = v; P[k] = np.array(v, dtype=np.float32)
 _CHK = ((XX + YY).astype(int) & 1).astype(bool)
+for k, v in dict(s_land2=(34, 150, 52), s_land3=(118, 214, 74), s_ice2=(190, 208, 240), s_ice3=(255, 255, 255),
+                 s_nland2=(24, 42, 80), s_nice2=(88, 102, 156)).items():
+    C[k] = v; P[k] = np.array(v, dtype=np.float32)
+
+
+def _tex_noise(seed, gh, gw):
+    """Seamless (in longitude) smooth noise on the LANDMAP grid."""
+    rg = np.random.default_rng(seed).random((gh + 1, gw))
+    yy = np.linspace(0, gh, LMH, endpoint=False); xx = np.linspace(0, gw, LMW, endpoint=False)
+    y0 = yy.astype(int); x0 = xx.astype(int); fy = (yy - y0)[:, None]; fx = (xx - x0)[None, :]
+    fy = fy * fy * (3 - 2 * fy); fx = fx * fx * (3 - 2 * fx)
+    a = rg[y0][:, x0]; b = rg[y0][:, (x0 + 1) % gw]; c = rg[y0 + 1][:, x0]; d = rg[y0 + 1][:, (x0 + 1) % gw]
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+
+
+_N = _tex_noise(7, 20, 40) * 0.65 + _tex_noise(11, 56, 112) * 0.35
+_S = _tex_noise(23, 90, 180)
+# texture tone per map cell: 0 base, 1 dark patch, 2 light speck
+TEXMAP = np.zeros((LMH, LMW), np.int8)
+TEXMAP[_N > 0.58] = 1
+TEXMAP[(_N < 0.4) & (_S > 0.72)] = 2
 
 
 def simple_surface(img, m, u, v, lam, ice=None, seas=None, land_only=False):
@@ -24,8 +45,13 @@ def simple_surface(img, m, u, v, lam, ice=None, seas=None, land_only=False):
     polar = np.abs(np.asarray(v) - 0.5) > 0.355
     isice = polar if ice is None else (polar | ice)
     if seas is not None or land_only: isice = ice if ice is not None else np.zeros_like(land)
-    day = np.where(isice[..., None], P["s_ice"], np.where(land[..., None], P["s_land"], P["s_ocean"]))
-    night = np.where(isice[..., None], P["s_nice"], np.where(land[..., None], P["s_nland"], P["s_night"]))
+    tx = TEXMAP[iv, iu]
+    dk = (tx == 1)[..., None]; lt = (tx == 2)[..., None]
+    landc = np.where(dk, P["s_land2"], np.where(lt, P["s_land3"], P["s_land"]))
+    icec = np.where(dk, P["s_ice2"], np.where(lt, P["s_ice3"], P["s_ice"]))
+    nland = np.where(dk, P["s_nland2"], P["s_nland"]); nice = np.where(dk, P["s_nice2"], P["s_nice"])
+    day = np.where(isice[..., None], icec, np.where(land[..., None], landc, P["s_ocean"]))
+    night = np.where(isice[..., None], nice, np.where(land[..., None], nland, P["s_night"]))
     lit = (lam > 0.12) | ((lam > -0.06) & _CHK)
     col = np.where(lit[..., None], day, night)
     img[m] = col[m]

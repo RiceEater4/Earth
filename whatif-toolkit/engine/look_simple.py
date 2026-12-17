@@ -30,8 +30,11 @@ _N = _tex_noise(7, 20, 40) * 0.65 + _tex_noise(11, 56, 112) * 0.35
 _S = _tex_noise(23, 90, 180)
 # texture tone per map cell: 0 base, 1 dark patch, 2 light speck
 TEXMAP = np.zeros((LMH, LMW), np.int8)
-TEXMAP[_N > 0.58] = 1
-TEXMAP[(_N < 0.4) & (_S > 0.72)] = 2
+# texture is off: the snowflake-video Earth is flat colour only (set USE_TEX = True to bring the patches back)
+USE_TEX = False
+if USE_TEX:
+    TEXMAP[_N > 0.58] = 1
+    TEXMAP[(_N < 0.4) & (_S > 0.72)] = 2
 
 
 def simple_surface(img, m, u, v, lam, ice=None, seas=None, land_only=False):
@@ -51,7 +54,7 @@ def simple_surface(img, m, u, v, lam, ice=None, seas=None, land_only=False):
     icec = np.where(dk, P["s_ice2"], np.where(lt, P["s_ice3"], P["s_ice"]))
     nland = np.where(dk, P["s_nland2"], P["s_nland"]); nice = np.where(dk, P["s_nice2"], P["s_nice"])
     day = np.where(isice[..., None], icec, np.where(land[..., None], landc, P["s_ocean"]))
-    night = np.where(isice[..., None], nice, np.where(land[..., None], nland, P["s_night"]))
+    night = np.where(land[..., None] & ~isice[..., None], nland, P["s_night"])
     lit = (lam > 0.12) | ((lam > -0.06) & _CHK)
     col = np.where(lit[..., None], day, night)
     img[m] = col[m]

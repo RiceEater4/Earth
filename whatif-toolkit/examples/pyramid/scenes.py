@@ -102,7 +102,7 @@ def pyramid(img, cx, cy, s, yaw=0.0, pitch=0.35, light=(-0.65, 0.55, -0.55), sea
         else:
             simple_surface(img, m, lon, lat_v, lam)
         allm |= m
-    edge_light(img, allm)
+    pass
     return allm
 
 
@@ -121,7 +121,7 @@ def pm_hook(t, d):
     img = canvas(); stars(img, t, 0.8)
     th = hook_t(); cy = 138
     if t < th:
-        simple_earth(img, 90, cy, 40, rot=t * 0.08)
+        simple_earth(img, 90, cy, 30, rot=t * 0.08)
     else:
         k = t - th; sc = 48 * (1 + 0.25 * math.exp(-k * 7) * math.cos(k * 25))
         pyramid(img, 90, cy, sc, yaw=0.6 + t * 0.4, t=t)
@@ -309,7 +309,7 @@ def pm_collapse(t, d):
     if cr > 0:
         crk = m & (np.sin(XX * 0.9 + t * 3) * np.cos(YY * 0.7 - t * 2) > 1 - cr * 0.7)
         put(img, crk, "magma"); dither(img, crk, 0.4, "yellow")
-    edge_light(img, m)
+    pass
     if 0.03 < k < 0.97:
         for i in range(18):
             a = i * 0.35 + t; r = 44 + (t * 20 + i * 7) % 20

@@ -1,5 +1,6 @@
 # "What if Earth was shaped like a pyramid" scenes. exec'd inside render.py's namespace.
 from scipy.ndimage import distance_transform_edt as _edt
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "look.py")).read())
 
 for k, v in dict(tag=(200, 110, 40), ocean=(40, 130, 230), land=(80, 190, 90), land2=(50, 150, 75),
                  atmo=(90, 160, 255), sea2=(90, 190, 250), sand=(230, 200, 120), sand2=(190, 150, 80),
@@ -62,23 +63,24 @@ def _rot(v, yaw, pitch):
     return np.stack([x, y2, z2], -1)
 
 
-def pyramid(img, cx, cy, s, yaw=0.0, pitch=0.35, light=(-0.65, 0.55, -0.55), seas=None, glow=True,
-            lightmul=1.0, flat=None):
-    """Draws the pyramid planet. Returns (mask, per-face masks)."""
+def pyramid(img, cx, cy, s, yaw=0.0, pitch=0.35, light=(-0.65, 0.55, -0.55), seas=None, glow_=True,
+            lightmul=1.0, flat=None, t=0.0, **kw):
+    """Draws the pyramid planet with the rich surface. Returns its mask."""
+    if "glow" in kw: glow_ = kw["glow"]
     V = _rot(PV, yaw, pitch); sx = cx + V[:, 0] * s; sy = cy - V[:, 1] * s
     Lv = np.array(light, float); Lv /= np.linalg.norm(Lv)
-    allm = np.zeros((H, W), bool); fm = []
+    allm = np.zeros((H, W), bool)
+    ramp = -((XX - cx) * 0.75 + (YY - cy) * 0.65) / (s * 1.6)        # soft gradient toward the lit corner
     for fi, (a, b, c) in enumerate(FACES):
         A, B, Cc = V[a], V[b], V[c]; n = np.cross(B - A, Cc - A)
         cen = (A + B + Cc) / 3
-        if np.dot(n, cen - _rot(np.zeros(3), yaw, pitch)) < 0: n = -n
+        if np.dot(n, cen) < 0: n = -n
         n /= np.linalg.norm(n)
-        if n[2] >= 0: fm.append(None); continue
+        if n[2] >= 0: continue
         if fi < 4: pts = [(sx[a], sy[a]), (sx[b], sy[b]), (sx[c], sy[c])]
         else: pts = [(sx[i], sy[i]) for i in (1, 4, 3, 2)]
-        m = poly_mask(pts); fm.append(m)
+        m = poly_mask(pts)
         if not m.any(): continue
-        # affine (s,t) on the face:  P = A + s(B-A) + t(C-A)
         ex1, ey1 = sx[b] - sx[a], sy[b] - sy[a]; ex2, ey2 = sx[c] - sx[a], sy[c] - sy[a]
         det = ex1 * ey2 - ex2 * ey1
         if abs(det) < 1e-6: continue
@@ -86,29 +88,26 @@ def pyramid(img, cx, cy, s, yaw=0.0, pitch=0.35, light=(-0.65, 0.55, -0.55), sea
         ss = (px_ * ey2 - py_ * ex2) / det; tt = (ex1 * py_ - ey1 * px_) / det
         if fi < 4: u = np.clip(ss / np.clip(1 - tt, 1e-3, None), 0, 1); v = np.clip(tt, 0, 1)
         else: u, v = np.clip(ss, 0, 1), np.clip(tt, 0, 1)
-        land = EMAP[((v * 40 + 8 + fi * 5).astype(int)) % 64, ((u * 58 + fi * 30).astype(int)) % 128] > 0.5
-        if seas is not None:
-            if fi < 4: d = np.hypot((u - 0.5) * (1 - v) * 2.0, (v - 0.36) * 1.5)
-            else: d = np.hypot(u - 0.5, v - 0.5) * 1.4
-            water = d < 0.42 * seas[fi]; rim = (d < 0.42 * seas[fi] + 0.06) & ~water
-            put(img, m, "land"); dither(img, m & (BAY > 0.7), 1, "land2"); put(img, m & rim, "sand")
-            put(img, m & water, "ocean"); dither(img, m & water & (BAY > 0.85), 1, "sea2")
-        else:
-            put(img, m & ~land, "ocean"); put(img, m & land, "land"); dither(img, m & land & (BAY > 0.7), 1, "land2")
-            put(img, m & land & (np.abs(v - 0.5) < 0.07) & (BAY < 0.5), "sand")
-        if fi < 4: put(img, m & (v > 0.8), "white")
         lam = float(np.dot(n, Lv)) * lightmul if flat is None else flat[fi]
-        if lam < 0.12:
-            dk = m & ~(m & (v > 0.8) if fi < 4 else np.zeros_like(m))
-            put(img, dk & ~(img[..., 2] > 200) , "dblue"); put(img, m & (img[..., 2] > 200) & (img[..., 0] < 100), "navy")
-            if fi < 4: put(img, m & (v > 0.8), "navy")
-        elif lam < 0.35: dither(img, m, 0.5, "navy")
+        shade = lam * 0.68 + 0.1 + ramp * 0.35 + (0.08 * (1 - v) if fi < 4 else 0)
+        sea_m = None
+        if seas is not None:
+            d = np.hypot((u - 0.5) * (1 - v) * 2.0, (v - 0.36) * 1.5) if fi < 4 else np.hypot(u - 0.5, v - 0.5) * 1.4
+            sea_m = d < 0.42 * seas[fi]
+        cap = (v > 0.8) if fi < 4 else None
+        tu = u * (1 - v) * 0.45 + fi * 0.21 + 0.05; tv = v * 0.55 + 0.2
+        if fi == 4: tu, tv = u * 0.5 + 0.3, v * 0.5 + 0.1
+        surface(img, m, tu, tv, shade, t=t, seas=sea_m, ice_cap=cap)
         allm |= m
-    # bright edges
+    # crisp lit edges along the ridges
     for i, j in [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (2, 3), (3, 4), (4, 1)]:
-        pass
-    if glow:
-        dd = _edt(~allm); dither(img, (dd > 0) & (dd < 2.5), 0.55, "atmo")
+        for q in np.linspace(0, 1, 120):
+            x = sx[i] + (sx[j] - sx[i]) * q; y = sy[i] + (sy[j] - sy[i]) * q
+            xi, yi = int(round(x)), int(round(y))
+            if 0 <= xi < W and 0 <= yi < H and allm[yi, xi] and BAY[yi, xi] < 0.5:
+                img[yi, xi] = img[yi, xi] * 0.6 + np.array((235, 245, 255), np.float32) * 0.4
+    if glow_:
+        rim_light(img, allm, -1, -1); glow(img, allm)
     return allm
 
 
@@ -127,10 +126,10 @@ def pm_hook(t, d):
     img = canvas(); stars(img, t, 0.8)
     th = hook_t(); cy = 138
     if t < th:
-        sphere(img, 90, cy, 44, "earth", rot=t * 0.15)
+        earth_ball(img, 90, cy, 44, rot=t * 0.03, t=t)
     else:
         k = t - th; sc = 48 * (1 + 0.25 * math.exp(-k * 7) * math.cos(k * 25))
-        pyramid(img, 90, cy, sc, yaw=0.6 + t * 0.4)
+        pyramid(img, 90, cy, sc, yaw=0.6 + t * 0.4, t=t)
         if k < 0.9: sand_burst(img, 90, cy, k)
         if k < 0.12: img[:] = img * 0.35 + P["white"] * 0.65
     def ov(pil):
@@ -142,7 +141,7 @@ def pm_hook(t, d):
 
 def pm_shape(t, d):
     img = canvas(); stars(img, t, 0.8)
-    pyramid(img, 90, 112 + 2 * math.sin(t * 1.3), 52, yaw=0.6 + t * 0.4, pitch=0.3)
+    pyramid(img, 90, 112 + 2 * math.sin(t * 1.3), 52, yaw=0.6 + t * 0.4, pitch=0.3, t=t)
     k = ease((t - L("shape", "seventeen", -0.3)) / 1.6)
     if k > 0:
         x0, x1 = 90 - 72 * k, 90 + 72 * k
@@ -162,26 +161,22 @@ def pm_slope(t, d):
     img = canvas(); stars(img, t, 0.9, ymax=150)
     # ground = one flat face seen from the side; the edge is at the right, then the next face drops away
     gy = 150; ex = 150
-    put(img, (YY >= gy) & (XX < ex), "land"); dither(img, (YY >= gy) & (XX < ex) & (YY > gy + 2), 0.5, "land2")
-    put(img, (YY >= gy) & (XX < 60) & (YY < gy + 3), "ocean")
-    put(img, (XX >= ex) & (YY >= gy + (XX - ex) * 1.3), "land2"); dither(img, (XX >= ex) & (YY >= gy + (XX - ex) * 1.3), 0.4, "dgreen")
+    gm = (YY >= gy) & (XX < ex); dm = (XX >= ex) & (YY >= gy + (XX - ex) * 1.3)
+    ground(img, gm, t, 0.7, ox=0.31, oy=0.02, seas=(XX < 55) & gm)
+    ground(img, dm, t, 0.3, ox=0.31, oy=0.02)
+    put(img, (YY == gy) & (XX < ex) & (BAY < 0.6), "white")
     rect(img, 0, gy + 34, W, H, "void"); stars(img, t + 3, 0.6)
     put(img, (YY >= gy + 34) & (YY < gy + 36) & (XX < ex + 26), "land2")
     k = slope_k(t)
     x = 60 + 70 * k; step = int(t * (6 - 4 * k)) % 2
     ang = math.radians(50 * k)
     # the guy leans back toward the face centre
-    lean = int(round(10 * k))
-    for j in range(24):
-        off = int(lean * (24 - j) / 24)
-        col = "peach" if j < 6 else ("red" if j < 16 else "navy")
-        w_ = 6 if j < 6 else 8
-        if j >= 16 and step and k > 0.05 and j > 19: rect(img, x - off + 6, gy - 24 + j, x - off + 10, gy - 23 + j, "navy")
-        rect(img, x - off + (1 if j < 6 else 0), gy - 24 + j, x - off + w_ + (1 if j < 6 else 0), gy - 23 + j, col)
-    dot(img, x - lean + 4, gy - 21, "black")
-    if k > 0.5 and int(t * 6) % 2: dot(img, x - lean + 9, gy - 26, "sky", 1); dot(img, x - lean + 11, gy - 22, "sky")
+    lean = 9 * k
+    spr = person_sprite(phase=t * (9 - 5 * k), walk=1.0, mood="tired" if k > 0.5 else "ok")
+    blit(img, spr, x, gy, lean=lean)
+    if k > 0.5 and int(t * 6) % 2: dot(img, x - lean + 8, gy - 27, "sky"); dot(img, x - lean + 10, gy - 24, "sky")
     # gravity arrow: straight down in the middle, tilting toward the centre near the edge
-    ax, ay = x + 4, gy - 52; L_ = 22
+    ax, ay = x + 2, gy - 52; L_ = 18
     bx, by = ax - math.sin(ang) * L_, ay + math.cos(ang) * L_
     line(img, ax, ay, bx, by, "yellow")
     for s_ in (-0.5, 0.5):
@@ -202,7 +197,7 @@ def sea_t(i): return L("oceans", "five", -0.2) + i * BEAT * 0.75
 def pm_oceans(t, d):
     img = canvas(); stars(img, t, 0.8)
     seas = [ease((t - sea_t(i)) / 0.6) for i in range(5)]
-    pyramid(img, 90, 118 + 2 * math.sin(t * 1.3), 54, yaw=0.3 + t * 0.55, pitch=0.3, seas=seas)
+    pyramid(img, 90, 118 + 2 * math.sin(t * 1.3), 54, yaw=0.3 + t * 0.55, pitch=0.3, seas=seas, t=t)
     # base face inset (top-right)
     bx, by, bw = 146, 54, 26
     rect(img, bx - 1, by - 1, bx + bw + 1, by + bw + 1, "white"); rect(img, bx, by, bx + bw, by + bw, "land")
@@ -224,7 +219,7 @@ def pm_sunrise(t, d):
     td = dawn_t(); k = ease((t - (td - 1.4)) / 1.4)
     sun(img, 28, 130 - 70 * k, 12, t)
     on = t >= td
-    pyramid(img, 100, 118, 64, yaw=0.0, pitch=0.12, flat=[1.0 if on else -1.0] * 4 + [-1.0], glow=on)
+    pyramid(img, 100, 118, 64, yaw=0.0, pitch=0.12, flat=[1.0 if on else -1.0] * 4 + [-1.0], glow=on, t=t)
     if 0 <= t - td < 0.15: img[:] = img * 0.4 + P["yellow"] * 0.6
     if on:
         for i in range(7):
@@ -282,17 +277,16 @@ def pm_corners(t, d):
     # a base corner seen up close: a wedge pointing into space
     tip = (120, 150)
     wedge = poly_mask([tip, (-40, 110), (-40, 260), (120, 151)])
-    put(img, wedge, "land"); dither(img, wedge & (BAY > 0.7), 1, "land2"); dither(img, wedge & (YY > 170), 0.5, "navy")
-    put(img, wedge & (np.hypot(XX - 20, YY - 150) < 14), "ocean")
+    ground(img, wedge & (YY <= 151), t, 0.72, ox=0.12, oy=0.1, seas=wedge & (np.hypot(XX - 20, YY - 140) < 14))
+    ground(img, wedge & (YY > 151), t, 0.28, ox=0.12, oy=0.1)
+    rim_light(img, wedge, -1, -1)
     k = ease((t - L("corners", "weigh", -0.3)) / 1.2)
     bt = bounce_times(); h = 0
     for b in bt:
         if b <= t < b + BEAT * 3:
             q = (t - b) / (BEAT * 3); h = 70 * 4 * q * (1 - q)
-    x, y = 104, 138 - h
-    rect(img, x, y, x + 4, y + 3, "peach"); rect(img, x - 1, y + 3, x + 5, y + 8, "red")
-    rect(img, x, y + 8, x + 1, y + 11, "navy"); rect(img, x + 3, y + 8, x + 4, y + 11, "navy")
-    if h > 20: rect(img, x - 3, y + 3, x - 1, y + 4, "peach"); rect(img, x + 5, y + 3, x + 7, y + 4, "peach")
+    x, y = 106, 150 - h
+    blit(img, person_sprite(phase=t * 14 if h > 2 else 0.0, walk=0.6 if h > 2 else 0.0), x, y)
     def ov(pil):
         chip(pil, "LIGHTWEIGHT")
         ptext(pil, "CORNER", 132, 160, "lgray", 8)
@@ -308,8 +302,8 @@ def crush_k(t, d):
 def pm_collapse(t, d):
     img = canvas(); stars(img, t, 0.7)
     k = crush_k(t, d); cx, cy = 90, 128; yaw = 0.6 + t * 0.3
-    tmp = canvas(); pm = pyramid(tmp, cx, cy, 54, yaw=yaw, pitch=0.3, glow=False)
-    sp = canvas(); sm = sphere(sp, cx, cy, 40, "earth", rot=t * 0.1)
+    tmp = canvas(); pm = pyramid(tmp, cx, cy, 54, yaw=yaw, pitch=0.3, glow=False, t=t)
+    sp = canvas(); sm = earth_ball(sp, cx, cy, 40, rot=t * 0.02, t=t)
     sdp = np.where(pm, -_edt(pm), _edt(~pm)); sds = np.hypot(XX - cx, YY - cy) - 40
     sd = sdp + (sds - sdp) * k; m = sd < 0
     img[m & pm] = tmp[m & pm]; img[m & ~pm] = sp[m & ~pm]
@@ -368,7 +362,7 @@ def pm_twist(t, d):
     img = canvas("cpur" if t >= t1 else "void")
     stars(img, t, 0.9)
     if t < t1:
-        pyramid(img, 90, 130, 50, yaw=0.6 + t * 0.4, pitch=0.3)
+        pyramid(img, 90, 130, 50, yaw=0.6 + t * 0.4, pitch=0.3, t=t)
         img[:] = img[..., [2, 0, 1]]
     elif t < t2:
         ceres(img, 95, 140, 48, t)
@@ -421,7 +415,7 @@ def pm_kicker(t, d):
 
 def pm_outro(t, d):
     img = canvas(); stars(img, t * 2, 1.0)
-    pyramid(img, 90, 140 + 2 * math.sin(t * 1.3), 54, yaw=0.6 + t * 0.5, pitch=0.32)
+    pyramid(img, 90, 140 + 2 * math.sin(t * 1.3), 54, yaw=0.6 + t * 0.5, pitch=0.32, t=t)
     def ov(pil):
         ptext(pil, "FOLLOW", W / 2, 22, "yellow", 16)
         ptext(pil, "FOR MORE WHAT IFS", W / 2, 44, "white", 8)

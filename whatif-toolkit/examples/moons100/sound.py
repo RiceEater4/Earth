@@ -45,35 +45,54 @@ def bandpass(x, lo, hi):
     return lowpass(highpass(x, lo), hi)
 
 
-# ---------------- music: Christmas carols (public domain), one style per scene ----------------
-# melodies: (midi or None, length in units). kings: unit = eighth note in 6/8 ; others: unit = beat in 4/4
-KINGS = [(69,2),(67,1),(65,2),(62,1),(64,1),(65,1),(64,1),(62,3)] * 2 + \
-        [(65,1),(65,1),(67,1),(69,1),(69,1),(72,1),(70,1),(69,1),(67,1),(69,3),(67,1),(69,1),(67,1),(65,2),(64,1),(62,3)]
-KINGS_ROOTS = [38, 38, 45, 38, 38, 38, 45, 38, 41, 46, 43, 45, 43, 45, 38, 38]          # one per 3-eighth bar
-GODREST = [(62,1),(62,1),(69,1),(69,1),(67,1),(65,1),(64,1),(62,1),(60,1),(62,1),(64,1),(65,1),(67,1),(69,3),
-           (69,1),(70,1),(67,1),(69,1),(70,1),(72,1),(74,1),(69,1),(67,1),(65,1),(62,1),(64,1),(65,2),(67,1),(69,3)]
-GODREST_ROOTS = [38, 38, 36, 38, 41, 43, 45, 38]                                           # one per 4-beat bar
-HARK = [(69,1),(74,1),(74,1.5),(73,.5),(74,1),(78,1),(78,1),(76,1),(81,1),(81,1),(81,1.5),(79,.5),(78,1),(76,1),(78,2)]
-HARK_ROOTS = [38, 38, 43, 38]
-DECK = [(69,1.5),(67,.5),(66,1),(64,1),(62,1),(64,1),(66,1),(62,1),(64,.5),(66,.5),(67,.5),(64,.5),(66,1.5),(64,.5),(62,1),(61,1),(62,2)]
-DECK_ROOTS = [38, 38, 45, 38]
-SILENT = [(69,1.5),(71,.5),(69,1),(66,3),(69,1.5),(71,.5),(69,1),(66,3),(76,2),(76,1),(73,3),(74,2),(74,1),(69,3)]
-SILENT_ROOTS = [38, 38, 38, 38, 45, 45, 38, 38]
-CAROL = [(65,1),(64,.5),(65,.5),(62,1)] * 4 + [(67,1),(65,.5),(67,.5),(64,1)] * 2 + [(65,1),(64,.5),(65,.5),(62,1)] * 2
-CAROL_ROOTS = [38, 34, 31, 33]
-SONG = dict(kings=(KINGS, KINGS_ROOTS, 3, BEAT / 2), godrest=(GODREST, GODREST_ROOTS, 4, BEAT),
-            hark=(HARK, HARK_ROOTS, 4, BEAT), deck=(DECK, DECK_ROOTS, 4, BEAT), silent=(SILENT, SILENT_ROOTS, 3, BEAT),
-            carol=(CAROL, CAROL_ROOTS, 3, BEAT * 0.75))
-#           song       lead     oct  drums    bass     bells
-CFG = dict(hook=("deck", "brass", 0, "68", "pulse", 1), sky=("silent", "square", 12, "pop", "walk", 1),
-           weight=("godrest", "square", 12, "comedy", "bounce", 1), bright=("silent", "pluck", 12, "pop", "walk", 1),
-           tides=("godrest", "square", 12, "bounce", "bounce", 1), eclipse=("kings", "square", 12, "68", "pulse", 1),
-           crash=("carol", "brass", 0, "heavy", "dist", 1), ring=("deck", "pluck", 12, "pop", "walk", 1),
-           twist=("hark", "square", 12, "68", "pulse", 1), kicker=("kings", "pluck", 12, "pop", "walk", 1),
-           outro=("deck", "brass", 0, "68", "pulse", 1))
+# ---------------- music: 100% original, written for this video ----------------
+# Key: A minor (moody, space) -> C major for the twist. Progression Am - F - C - G (i - VI - III - VII).
+# melodies: (midi or None, length in beats)
+THEME = [(76,.5),(74,.5),(72,1),(69,1),(72,.5),(74,.5),      # "moon theme" - main hook
+         (76,1.5),(79,.5),(76,1),(74,1),
+         (72,.5),(74,.5),(76,1),(81,1),(79,.5),(76,.5),
+         (74,3),(None,1)]
+THEME_ROOTS = [45, 41, 48, 43]                                  # Am F C G, one per bar
+BOX = [(81,1),(76,1),(84,1),(83,.5),(81,.5), (79,1),(76,1),(74,2),          # music-box lullaby for the night sky
+       (77,1),(76,1),(72,1),(74,1), (76,3),(None,1)]
+BOX_ROOTS = [45, 48, 41, 45]
+BOUNCE = [(69,.5),(None,.5),(72,.5),(69,.5),(74,.5),(None,.5),(72,1),      # comedy bounce (weight)
+          (69,.5),(None,.5),(67,.5),(69,.5),(64,1),(None,1)]
+BOUNCE_ROOTS = [45, 43]
+ARP = [(69,.5),(72,.5),(76,.5),(81,.5),(76,.5),(72,.5),(69,.5),(72,.5),    # watery arpeggios (tides, ring)
+       (65,.5),(69,.5),(72,.5),(77,.5),(72,.5),(69,.5),(65,.5),(69,.5),
+       (64,.5),(67,.5),(72,.5),(76,.5),(72,.5),(67,.5),(64,.5),(67,.5),
+       (67,.5),(71,.5),(74,.5),(79,.5),(74,.5),(71,.5),(67,.5),(71,.5)]
+ARP_ROOTS = [45, 41, 48, 43]
+RIFF = [(57,.5),(57,.5),(60,.5),(57,.5),(62,.5),(60,.5),(59,.5),(55,.5)] * 2   # heavy riff (crash)
+RIFF_ROOTS = [45, 45, 41, 43]
+SHADOW = [(69,1),(None,.5),(70,.5),(69,1),(65,1), (64,2),(62,1),(64,1)]       # eclipse: dark, with a flat-2 sting
+SHADOW_ROOTS = [45, 46]
+BRIGHT = [(72,.5),(76,.5),(79,1),(81,.5),(79,.5),(76,1), (77,1),(76,.5),(74,.5),(72,2),   # twist: bright C major groove
+          (72,.5),(76,.5),(79,1),(84,1),(83,.5),(79,.5), (81,3),(None,1)]
+BRIGHT_ROOTS = [48, 43, 45, 41]
+SONG = dict(theme=(THEME, THEME_ROOTS, 4, BEAT), box=(BOX, BOX_ROOTS, 4, BEAT), bounce=(BOUNCE, BOUNCE_ROOTS, 4, BEAT),
+            arp=(ARP, ARP_ROOTS, 4, BEAT), riff=(RIFF, RIFF_ROOTS, 4, BEAT), shadow=(SHADOW, SHADOW_ROOTS, 4, BEAT),
+            bright=(BRIGHT, BRIGHT_ROOTS, 4, BEAT))
+#           song      lead       oct  drums     bass     extra-perc
+CFG = dict(hook=("theme", "brass", 0, "68", "pulse", 1), sky=("box", "musicbox", 0, "pop", "walk", 1),
+           weight=("bounce", "square", 0, "comedy", "bounce", 1), bright=("box", "musicbox", 0, "pop", "pulse", 1),
+           tides=("arp", "pluck", 0, "bounce", "bounce", 1), eclipse=("shadow", "tri", 0, "68", "pulse", 1),
+           crash=("riff", "saw", 0, "heavy", "dist", 1), ring=("arp", "musicbox", 0, "pop", "walk", 1),
+           twist=("bright", "square", 0, "68", "pulse", 1), kicker=("theme", "pluck", 0, "pop", "walk", 1),
+           outro=("theme", "brass", 0, "68", "pulse", 1))
 SLOW = ("twist", "kicker")   # these play at 100 BPM
-STYLE = {k: ("bright" if v[0] in ("hark", "deck", "silent") else "minor") for k, v in CFG.items()}
-DMIN = [62, 65, 69]; DMAJC = [62, 66, 69]
+STYLE = {k: ("bright" if v[0] == "bright" else "minor") for k, v in CFG.items()}
+DMIN = [69, 72, 76]; DMAJC = [72, 76, 79]        # SFX are tuned to A minor / C major
+
+
+def third(r):                                     # diatonic chord quality in A minor / C major
+    return 3 if (r % 12) in (9, 2, 4) else 4
+
+
+def musicbox(m, dur=0.5):
+    x = T(max(dur, 0.6)); f = note(m)
+    return (np.sin(2 * np.pi * f * x) + 0.35 * np.sin(2 * np.pi * f * 4 * x) * np.exp(-x * 14)) * np.exp(-x * 5)
 
 
 def bells(dur=0.12, seed=0):
@@ -84,6 +103,8 @@ def bells(dur=0.12, seed=0):
 def lead_note(kind, m, dur):
     if kind == "brass": return brass(m, dur) * 0.9
     if kind == "pluck": return pluck(m, max(dur, 0.35)) * 1.1
+    if kind == "musicbox": return musicbox(m, dur) * 0.9
+    if kind == "saw": return lowpass(np.tanh(2 * osc(note(m), int(dur * SR), "saw")), 2500) * adsr(int(dur * SR), 0.005, 0.05, 0.7, 0.03) * 0.7
     if kind == "tri": return lowpass(osc(note(m), int(dur * SR), "tri"), 3000) * adsr(int(dur * SR), 0.01, 0.1, 0.8, 0.08) * 0.9
     return blip(m, dur, "square", 0.25) * 0.8
 
@@ -94,14 +115,14 @@ song_spans = []
 for sc in R.timeline:
     sid = sc["id"]; song, lead, octv, drums, bass, bel = CFG[sid]
     mel, roots, bar_u, u = SONG[song]
-    if sid in SLOW: u *= 112 / 100                                   # slower, eerie versions
+    if sid in SLOW: u *= 112 / 100
     t0 = sc["start"]; t1 = t0 + sc["dur"]
     start = hook_hit if sid == "hook" else t0
     song_spans.append((t0, t1, start, u, bar_u, roots, song))
     if sid == "hook":                                                      # before the hit: soft toms + bells
         tt = t0
         while tt < hook_hit - 0.05:
-            mus.add(tt, tom(90, 50, 0.5), 0.5); mus.add(tt + BEAT / 2, bells(0.1, 1), 0.25); tt += BEAT
+            mus.add(tt, tom(90, 50, 0.5), 0.5); mus.add(tt + BEAT / 2, hat(seed=1), 0.15); tt += BEAT
     # melody (loops)
     tt = start
     while tt < t1 - 0.05:
@@ -123,7 +144,7 @@ for sc in R.timeline:
         elif bass == "walk":
             for q in range(bar_u): mus.add(bt + q * u, lowpass(osc(note(r - 12 + [0, 4, 7, 12][q % 4]), int(u * 0.8 * SR), "tri"), 700), 0.45)
         elif bass in ("pad", "drone"):
-            n = int(bl * SR); ch = [r + 12, r + 15 + (1 if song in ("hark", "deck", "silent") else 0), r + 19]
+            n = int(bl * SR); ch = [r + 12, r + 12 + third(r), r + 19]
             mus.add(bt, lowpass(sum(osc(note(m), n, "tri") for m in ch), 1000) * adsr(n, 0.3, 0.3, 0.7, 0.3), 0.14 if bass == "pad" else 0.2)
         elif bass == "dist":
             n = int(bl * SR); sig = np.tanh(3 * osc(note(r - 12), n, "saw")) * 0.5; mus.add(bt, lowpass(sig, 600) * adsr(n, 0.02, 0.3, 0.7, 0.2), 0.4)
@@ -144,7 +165,7 @@ for sc in R.timeline:
             elif drums == "heavy":
                 if q % 2 == 0: mus.add(st_, kick(1.6), 0.7)
                 if q % 2 == 1: mus.add(st_, tom(110, 55, 0.3), 0.35)
-            if bel and q % 2 == 1: mus.add(st_, bells(0.1, q + k), 0.22)
+            if bel and q % 2 == 1: mus.add(st_, hat(seed=q + k), 0.12)
             if bel and q % 2 == 0: mus.add(st_, hat(seed=q), 0.07)
 
 # ---------------- SFX: loud, clear, in key ----------------
@@ -207,4 +228,5 @@ print("music vs voice (speech) %.1f dB | music between lines %.1f dBFS | voice %
       % (db(mus_b[sp]) - db(v[:N][sp]), db(mus_b[~sp]), db(v[:N][sp]), 20 * np.log10(np.abs(fx_b).max() + 1e-9)))
 mix = np.tanh((v[:N] + mus_b + fx_b) * 1.1) / np.tanh(1.1)
 write_wav("mix.wav", mix)
+mo = music[:N] * fade; write_wav("music_only.wav", 0.9 * mo / (np.abs(mo).max() + 1e-9))
 print("audio", round(N / SR, 2), "events", len(ev))

@@ -21,9 +21,15 @@ blinking comment prompt + @WHATIFDAILY000 tag. Render stills, look at them, fix 
 **Sound** — unique music for this video; style changes every scene and restarts on the beat at
 each cut. A sound effect for every on-screen event, tuned to the key and on the beat, louder than
 the music. Music −8 to −10 dB under the voice (check the printout), louder between lines.
-Christmas chiptune carols. **Tempo rule** (set `MUSIC_BPM` in sound.py): 84–96 for heavy, chill or
+**100% original music** written in code with soundlib (no existing songs or carols, copyright-free):
+8-bit square/triangle/saw for bass, chords and melody, synth kick/snare/hats/toms, plus one or two
+signature extras per video (brass, music box, xylophone, e-piano, howl leads). Follow
+examples/trex/sound.py and examples/moons100/sound.py: pick a key + 4-chord progression, write a short
+hero motif, program drums and bass per scene on a 16th-step grid (STYLE per scene: water plucks for
+oceans, crushed drums for a collapse, bright major groove for the twist), light reverb.
+Also write music_only.wav (music + SFX, no voice) for previews. **Tempo rule** (set `MUSIC_BPM` in sound.py): 84–96 for heavy, chill or
 mysterious topics; 100–112 for most videos; 120–130 only for chaotic or fast topics. Stay roughly
-84–112 so the music never fights the narrator (~3 words/sec). Keep drums and bells going in every
+84–112 so the music never fights the narrator (~3 words/sec). Keep drums going in every
 scene: no half-speed or drumless "slow" sections (they feel boring).
 
 **Deliver** — the MP4, plus title "What If Earth ___? [emoji]", a description (question → 2 crazy

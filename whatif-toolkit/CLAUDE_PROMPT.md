@@ -21,6 +21,10 @@ blinking comment prompt + @WHATIFDAILY000 tag. Render stills, look at them, fix 
 **Sound** — unique music for this video; style changes every scene and restarts on the beat at
 each cut. A sound effect for every on-screen event, tuned to the key and on the beat, louder than
 the music. Music −8 to −10 dB under the voice (check the printout), louder between lines.
+Christmas chiptune carols. **Tempo rule** (set `MUSIC_BPM` in sound.py): 84–96 for heavy, chill or
+mysterious topics; 100–112 for most videos; 120–130 only for chaotic or fast topics. Stay roughly
+84–112 so the music never fights the narrator (~3 words/sec). Keep drums and bells going in every
+scene: no half-speed or drumless "slow" sections (they feel boring).
 
 **Deliver** — the MP4, plus title "What If Earth ___? [emoji]", a description (question → 2 crazy
 effects → twist tease → "What should Earth be next? 👇"), and 8 hashtags

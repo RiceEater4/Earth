@@ -8,7 +8,7 @@ import render as R
 from soundlib import *
 
 TOTAL = R.TOTAL
-BEAT = 60 / float(os.environ.get("MUSIC_BPM", "152")); st = BEAT / 4   # fast: keeps it energetic
+BEAT = 60 / float(os.environ.get("MUSIC_BPM", "112")); st = BEAT / 4   # tempo rule: 84-96 heavy/chill, 100-112 most, 120-130 chaotic
 # D double-harmonic ("desert") key: D Eb F# G A Bb C#
 DH = [(38, [50, 54, 57]), (39, [51, 55, 58]), (38, [50, 54, 57]), (43, [55, 58, 62])]   # D Eb D Gm
 DMAJ = [(38, [50, 54, 57]), (43, [55, 59, 62]), (45, [57, 61, 64]), (38, [50, 54, 57])]  # D G A D (sunrise)

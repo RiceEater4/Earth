@@ -8,7 +8,17 @@ import render as R
 from soundlib import *
 
 TOTAL = R.TOTAL
-BEAT = 60 / float(os.environ.get("MUSIC_BPM", "108")); st = BEAT / 4   # tempo rule: 84-96 heavy/chill, 100-112 most, 120-130 chaotic
+BEAT = 60 / float(os.environ.get("MUSIC_BPM", "112")); st = BEAT / 4   # tempo rule: 84-96 heavy/chill, 100-112 most, 120-130 chaotic
+# D double-harmonic ("desert") key: D Eb F# G A Bb C#
+DH = [(38, [50, 54, 57]), (39, [51, 55, 58]), (38, [50, 54, 57]), (43, [55, 58, 62])]   # D Eb D Gm
+DMAJ = [(38, [50, 54, 57]), (43, [55, 59, 62]), (45, [57, 61, 64]), (38, [50, 54, 57])]  # D G A D (sunrise)
+DM = [(38, [50, 53, 57]), (34, [46, 50, 53]), (36, [48, 52, 55]), (33, [45, 49, 52])]    # Dm Bb C A (twist)
+SCALE = [62, 64, 65, 67, 69, 70, 72, 74]
+HERO = [(0, 74, 2), (2, 73, 1), (3, 70, 1), (4, 69, 3), (7, 70, 1), (8, 69, 1), (9, 67, 1), (10, 66, 2), (12, 67, 1), (13, 66, 1), (14, 63, 2)]
+
+STYLE = dict(hook="intro", shape="march", slope="comedy", oceans="water", sunrise="bright", air="thin",
+             corners="bounce", collapse="crush", twist="mystery", kicker="comedy", outro="march")
+
 ev = R.events()
 
 
@@ -36,16 +46,53 @@ def bandpass(x, lo, hi):
 
 
 # ---------------- music: 100% original, written for this video ----------------
-# Key: A minor (Am F C G) for space and moons -> C major (C G Am F) for the twist. 16th-step grid,
-# restarted on a downbeat every scene; each scene gets its own style (like the T. rex score).
-AM = [(45, [57, 60, 64]), (41, [57, 60, 65]), (48, [55, 60, 64]), (43, [55, 59, 62])]     # Am F C G
-CMAJ = [(48, [60, 64, 67]), (43, [55, 59, 62]), (45, [57, 60, 64]), (41, [57, 60, 65])]   # C G Am F
-SCALE = [69, 71, 72, 74, 76, 77, 79, 81]
-# "moon theme": two bars of 16ths (step, midi, length)
-HERO = [(0, 76, 2), (2, 74, 1), (3, 72, 1), (4, 69, 4), (8, 72, 2), (10, 74, 2), (12, 76, 4),
-        (16, 79, 2), (18, 77, 2), (20, 76, 3), (23, 74, 1), (24, 72, 4), (28, 71, 2), (30, 74, 2)]
-STYLE = dict(hook="intro", sky="lullaby", weight="comedy", bright="glow", tides="water", eclipse="doom",
-             crash="crush", ring="sparkle", twist="bright", kicker="wobble", outro="theme")
+# Key: A minor (moody, space) -> C major for the twist. Progression Am - F - C - G (i - VI - III - VII).
+# melodies: (midi or None, length in beats)
+THEME = [(76,.5),(74,.5),(72,1),(69,1),(72,.5),(74,.5),      # "moon theme" - main hook
+         (76,1.5),(79,.5),(76,1),(74,1),
+         (72,.5),(74,.5),(76,1),(81,1),(79,.5),(76,.5),
+         (74,3),(None,1)]
+THEME_ROOTS = [45, 41, 48, 43]                                  # Am F C G, one per bar
+BOX = [(81,1),(76,1),(84,1),(83,.5),(81,.5), (79,1),(76,1),(74,2),          # music-box lullaby for the night sky
+       (77,1),(76,1),(72,1),(74,1), (76,3),(None,1)]
+BOX_ROOTS = [45, 48, 41, 45]
+BOUNCE = [(69,.5),(None,.5),(72,.5),(69,.5),(74,.5),(None,.5),(72,1),      # comedy bounce (weight)
+          (69,.5),(None,.5),(67,.5),(69,.5),(64,1),(None,1)]
+BOUNCE_ROOTS = [45, 43]
+ARP = [(69,.5),(72,.5),(76,.5),(81,.5),(76,.5),(72,.5),(69,.5),(72,.5),    # watery arpeggios (tides, ring)
+       (65,.5),(69,.5),(72,.5),(77,.5),(72,.5),(69,.5),(65,.5),(69,.5),
+       (64,.5),(67,.5),(72,.5),(76,.5),(72,.5),(67,.5),(64,.5),(67,.5),
+       (67,.5),(71,.5),(74,.5),(79,.5),(74,.5),(71,.5),(67,.5),(71,.5)]
+ARP_ROOTS = [45, 41, 48, 43]
+RIFF = [(57,.5),(57,.5),(60,.5),(57,.5),(62,.5),(60,.5),(59,.5),(55,.5)] * 2   # heavy riff (crash)
+RIFF_ROOTS = [45, 45, 41, 43]
+SHADOW = [(69,1),(None,.5),(70,.5),(69,1),(65,1), (64,2),(62,1),(64,1)]       # eclipse: dark, with a flat-2 sting
+SHADOW_ROOTS = [45, 46]
+BRIGHT = [(72,.5),(76,.5),(79,1),(81,.5),(79,.5),(76,1), (77,1),(76,.5),(74,.5),(72,2),   # twist: bright C major groove
+          (72,.5),(76,.5),(79,1),(84,1),(83,.5),(79,.5), (81,3),(None,1)]
+BRIGHT_ROOTS = [48, 43, 45, 41]
+# 6/8 march (unit = eighth note, 3 per half-bar), in the pyramid video's carol style - original tune
+MARCH = [(76,2),(74,1),(72,2),(69,1), (71,1),(72,1),(71,1),(69,3), (72,2),(74,1),(76,2),(79,1), (77,1),(76,1),(74,1),(76,3),
+         (72,1),(72,1),(74,1),(76,1),(76,1),(79,1), (77,1),(76,1),(74,1),(72,3), (74,1),(72,1),(71,1),(69,3), (69,3),(None,3)]
+MARCH_ROOTS = [45, 45, 43, 45, 41, 48, 41, 48, 45, 48, 41, 45, 43, 45, 45, 45]
+SONG = dict(march=(MARCH, MARCH_ROOTS, 3, BEAT / 2), theme=(THEME, THEME_ROOTS, 4, BEAT), box=(BOX, BOX_ROOTS, 4, BEAT), bounce=(BOUNCE, BOUNCE_ROOTS, 4, BEAT),
+            arp=(ARP, ARP_ROOTS, 4, BEAT), riff=(RIFF, RIFF_ROOTS, 4, BEAT), shadow=(SHADOW, SHADOW_ROOTS, 4, BEAT),
+            bright=(BRIGHT, BRIGHT_ROOTS, 4, BEAT))
+#           song      lead       oct  drums     bass     extra-perc
+#           song      lead      oct  drums     bass     bells
+CFG = dict(hook=("march", "brass", 0, "68", "pulse", 1), sky=("box", "square", 0, "pop", "walk", 1),
+           weight=("bounce", "square", 12, "comedy", "bounce", 1), bright=("box", "pluck", 0, "pop", "walk", 1),
+           tides=("arp", "pluck", 0, "bounce", "bounce", 1), eclipse=("march", "square", 0, "68", "pulse", 1),
+           crash=("riff", "brass", 0, "heavy", "dist", 1), ring=("arp", "square", 0, "pop", "walk", 1),
+           twist=("bright", "square", 0, "68", "pulse", 1), kicker=("march", "pluck", 12, "pop", "walk", 1),
+           outro=("march", "brass", 0, "68", "pulse", 1))
+SLOW = ("twist", "kicker")   # these play at 100 BPM
+STYLE = {k: ("bright" if v[0] == "bright" else "minor") for k, v in CFG.items()}
+DMIN = [69, 72, 76]; DMAJC = [72, 76, 79]        # SFX are tuned to A minor / C major
+
+
+def third(r):                                     # diatonic chord quality in A minor / C major
+    return 3 if (r % 12) in (9, 2, 4) else 4
 
 
 def musicbox(m, dur=0.5):
@@ -53,180 +100,84 @@ def musicbox(m, dur=0.5):
     return (np.sin(2 * np.pi * f * x) + 0.35 * np.sin(2 * np.pi * f * 4 * x) * np.exp(-x * 14)) * np.exp(-x * 5)
 
 
-def wub(m, dur):
-    n = int(dur * SR); x = np.arange(n) / SR
-    cut = 300 + 1400 * (0.5 - 0.5 * np.cos(2 * np.pi * 2 / BEAT * x))
-    sig = osc(note(m), n, "saw") + osc(note(m) * 1.01, n, "saw")
-    out = np.zeros(n); blk = 512
-    for i in range(0, n, blk): out[i:i + blk] = lowpass(sig[i:i + blk], float(cut[i]))
-    return out * adsr(n, 0.01, 0.1, 0.8, 0.1) * 0.5
+def bells(dur=0.12, seed=0):
+    x = T(dur); n = len(x)
+    return highpass(noise(n, 700 + seed), 5000) * (0.6 + 0.4 * np.sin(2 * np.pi * 38 * x)) * np.exp(-x * 30)
 
 
-def bassn(m, ln, kind="saw", cut=500):
-    n = int(ln * SR); return lowpass(osc(note(m), n, kind), cut) * adsr(n, 0.005, 0.1, 0.6, 0.05)
-
-
-def hero(t, inst, oct_=12, vol=0.2, t_end=1e9):
-    for s0, m, ln in HERO:
-        if t + s0 * st >= t_end - 0.05: break
-        d = min(ln * st * 0.95, t_end - t - s0 * st)
-        if inst == "brass": mus.add(t + s0 * st, brass(m + oct_ - 12, d), vol)
-        elif inst == "box": mus.add(t + s0 * st, musicbox(m + oct_, d), vol)
-        elif inst == "square": mus.add(t + s0 * st, blip(m + oct_ - 12, d, "square", 0.25), vol)
-        else: mus.add(t + s0 * st, bassn(m + oct_ - 12, d, "tri"), vol * 1.3)
-
-
-# ---------------- NES-style instruments (override the soft/bubbly versions) ----------------
-# 2 pulse channels (12.5/25/50% duty), 4-bit stepped triangle, noise drums, 16-step volume envelopes.
-def _steps(env, lv=15): return np.round(np.clip(env, 0, 1) * lv) / lv
-def _tri4(f, n): return np.round(osc(f, n, "tri") * 7.5) / 7.5
-def _penv(n, decay, sus=0.0):
-    x = np.arange(n) / SR; return _steps(sus + (1 - sus) * np.exp(-x * decay)) * np.minimum(1, (n - np.arange(n)) / (0.004 * SR))
-def _nesnoise(n, seed=0, period=1):
-    v = noise((n + period - 1) // period + 1, seed); v = np.sign(v); return np.repeat(v, period)[:n]
-def pulse(m, dur, duty=0.25, decay=4.0, sus=0.35, vib=0.0):
-    n = max(int(dur * SR), 1); x = np.arange(n) / SR
-    f = note(m) * (1 + vib * np.sin(2 * np.pi * 6 * x) * (x > 0.18))
-    return osc(f, n, "square", duty) * _penv(n, decay, sus) * 0.5
-def musicbox(m, dur=0.5): return pulse(m, max(dur, 0.12), 0.125, 9, 0.0)
-def pluck(m, dur=0.4): return pulse(m, dur, 0.25, 10, 0.1)
-def brass(m, dur): return pulse(m, dur, 0.5, 2.0, 0.6, 0.012) * 0.9
-def bassn(m, ln, kind="tri", cut=None):
-    n = int(ln * SR)
-    if kind == "tri": return _tri4(note(m), n) * _steps(adsr(n, 0.002, 0.05, 0.9, 0.02), 1) * 0.9
-    if kind == "square": return osc(note(m), n, "square", 0.5) * _penv(n, 6, 0.5) * 0.5
-    return osc(note(m), n, "square", 0.25) * _penv(n, 3, 0.6) * 0.5
-def wub(m, dur):                                  # pulse-width sweep bass instead of a filter wobble
-    n = int(dur * SR); x = np.arange(n) / SR
-    duty = 0.5 - 0.4 * (0.5 - 0.5 * np.cos(2 * np.pi * 2 / BEAT * x))
-    ph = (np.cumsum(np.full(n, note(m))) / SR) % 1
-    return np.where(ph < duty, 1.0, -1.0) * _penv(n, 1.0, 0.7) * 0.45
-def arp(chord, dur, oct_=12, duty=0.125, rate=0.05):   # chiptune fast arpeggio in place of pads
-    n = int(dur * SR); idx = (np.arange(n) / SR / rate).astype(int) % len(chord)
-    f = np.array([note(m + oct_) for m in chord])[idx]
-    return osc(f, n, "square", duty) * _penv(n, 0.8, 0.5) * 0.35
-def kick(heavy=1.0):
-    x = T(0.18); f = 60 + 160 * np.exp(-x * 40)
-    return (_tri4(f, len(x)) * _steps(np.exp(-x * 14)) + 0.3 * _nesnoise(len(x), 1, 8) * _steps(np.exp(-x * 80))) * min(1.2, heavy)
-def snare(seed=2):
-    x = T(0.16); return (_nesnoise(len(x), seed, 3) * 0.7 + 0.3 * _tri4(220 * np.exp(-x * 10), len(x))) * _steps(np.exp(-x * 22)) * 0.8
-def hat(open_=False, seed=3):
-    x = T(0.12 if open_ else 0.04); return _nesnoise(len(x), seed, 1) * _steps(np.exp(-x * (25 if open_ else 90))) * 0.6
-def tom(f0=140, f1=70, dur=0.35):
-    x = T(dur); f = f1 + (f0 - f1) * np.exp(-x * 18); return _tri4(f, len(x)) * _steps(np.exp(-x * 7))
-def blip(m=84, dur=0.08, kind="square", duty=0.25): return pulse(m, dur, duty, 18, 0.0) * 1.6
-def pop(m=79):                                   # coin-style two-step blip
-    a = pulse(m, 0.05, 0.25, 0, 1.0); b = pulse(m + 5, 0.12, 0.25, 25, 0.0); return np.concatenate([a, b]) * 1.4
-def ding(m=88, dur=1.2):
-    a = pulse(m, 0.07, 0.5, 0, 1.0); b = pulse(m + 7, dur, 0.5, 4, 0.0); return np.concatenate([a, b]) * 1.2
-def sparkle(seed=5, n_notes=6, base=84):
-    r = np.random.RandomState(seed); out = []
-    for i in range(n_notes): out.append(pulse(base + [0, 4, 7, 12, 16, 19][r.randint(6)], 0.06, 0.125, 0, 1.0) * (1 - i / n_notes))
-    return np.concatenate(out) * 1.2
-def drop(m):
-    x = T(0.12); f = note(m) * (1.6 - 0.6 * x / 0.12); return osc(f, len(x), "square", 0.25) * _steps(np.exp(-x * 20)) * 0.7
-def crush(x, bits=6, hold=3):                     # bit-depth + sample-rate crush for the 8-bit grit
-    pk = np.abs(x).max() + 1e-9; q = np.round(x / pk * (2 ** (bits - 1))) / (2 ** (bits - 1)) * pk
-    return np.repeat(q[::hold], hold)[:len(x)]
-def echo(x, delay, fb=0.3, mix=0.25):
-    d = int(delay * SR); y = x.copy()
-    for k in range(1, 4): y[d * k:] += x[:-d * k] * mix * fb ** (k - 1)
-    return y
+def lead_note(kind, m, dur):
+    if kind == "brass": return brass(m, dur) * 0.9
+    if kind == "pluck": return pluck(m, max(dur, 0.35)) * 1.1
+    if kind == "musicbox": return musicbox(m, dur) * 0.9
+    if kind == "saw": return lowpass(np.tanh(2 * osc(note(m), int(dur * SR), "saw")), 2500) * adsr(int(dur * SR), 0.005, 0.05, 0.7, 0.03) * 0.7
+    if kind == "tri": return lowpass(osc(note(m), int(dur * SR), "tri"), 3000) * adsr(int(dur * SR), 0.01, 0.1, 0.8, 0.08) * 0.9
+    return blip(m, dur, "square", 0.25) * 0.8
 
 
 mus = Track(TOTAL)
 hook_hit = [e[0] for e in ev if e[1] == "hit"][0]
+song_spans = []
 for sc in R.timeline:
-    style = STYLE[sc["id"]]; t0 = sc["start"]; t1 = t0 + sc["dur"]
-    prog = CMAJ if style == "bright" else AM
-    step = 0; t = t0
-    while t < t1 - 1e-6:
-        s16 = step % 16; bar = step // 16
-        root, chord = prog[bar % 4]
-        if style == "intro":
-            if t < hook_hit - 0.05:
-                if s16 in (0, 8): mus.add(t, tom(90, 50, 0.5), 0.7)
-                if s16 % 4 == 2: mus.add(t, hat(seed=s16), 0.1)
-            elif s16 in (0, 6, 10): mus.add(t, tom(), 0.8)
-        if style in ("theme",):                                   # outro: tribal toms + brass moon theme
-            if s16 in (0, 6, 10): mus.add(t, tom(), 0.8)
-            if s16 in (4, 12): mus.add(t, snare(12), 0.3)
-            if s16 % 2 == 0: mus.add(t, hat(seed=s16), 0.12)
-            if s16 in (0, 3, 8, 11): mus.add(t, bassn(root - 12, st * 2.5), 0.35)
-            if bar % 2 == 0 and s16 == 0: hero(t, "brass", 12, 0.22, t1)
-        if style == "lullaby":                                    # night sky: music-box arps, soft groove
-            if s16 % 2 == 0: mus.add(t, musicbox(chord[[0, 1, 2, 1][(s16 // 2) % 4]] + 12 + (12 if s16 in (6, 14) else 0), 0.4), 0.2)
-            if s16 in (0, 10): mus.add(t, kick(0.6), 0.45)
-            if s16 in (4, 12): mus.add(t, snare(13), 0.18)
-            if s16 % 2 == 1: mus.add(t, hat(seed=s16), 0.09)
-            if s16 in (0, 6, 8): mus.add(t, bassn(root - 12, st * 2, "tri", 700), 0.45)
-        if style == "comedy":                                     # weight: bouncy square + chord stabs
-            if s16 in (0, 8): mus.add(t, bassn(root - 12, st * 2, "square", 900), 0.32)
-            if s16 in (6, 14): mus.add(t, bassn(root, st, "square", 900), 0.22)
-            if s16 in (4, 12):
-                for m in chord: mus.add(t, blip(m, st * 1.2, "square", 0.25), 0.11)
-                mus.add(t, snare(12), 0.25)
-            if s16 in (0, 8, 11): mus.add(t, kick(0.6), 0.45)
-            if s16 % 2 == 1: mus.add(t, hat(seed=s16), 0.08)
-        if style == "glow":                                       # bright night: plucks + music-box theme
-            if s16 % 2 == 0: mus.add(t, pluck(chord[(s16 // 2) % 3] + 12, 0.35), 0.22)
-            if s16 in (0, 8): mus.add(t, kick(0.7), 0.5)
-            if s16 in (4, 12): mus.add(t, snare(14), 0.25)
-            if s16 % 2 == 1: mus.add(t, hat(seed=s16), 0.1)
-            if s16 in (0, 8): mus.add(t, bassn(root - 12, st * 3, "tri", 700), 0.4)
-            if bar % 2 == 0 and s16 == 0: hero(t, "box", 12, 0.22, t1)
-        if style == "water":                                      # tides: watery plucks, pad, rolling toms
-            if s16 % 2 == 0: mus.add(t, pluck(chord[(s16 // 2) % 3] + 12 + (12 if s16 % 8 == 6 else 0), 0.5), 0.28)
-            if s16 == 0:
-                mus.add(t, arp(chord, BEAT * 4, 12), 0.12)
-            if s16 in (0, 8): mus.add(t, kick(0.7), 0.45)
-            if s16 in (4, 12): mus.add(t, snare(13), 0.16)
-            if s16 % 2 == 1: mus.add(t, hat(seed=s16), 0.07)
-            if s16 in (0, 3, 6, 8, 11, 14): mus.add(t, bassn(root - 12, st * 2, "tri", 700), 0.35)
-        if style == "doom":                                       # eclipse: dark pad, half-time heavy drums
-            if s16 == 0:
-                n = int(BEAT * 4 * SR)
-                mus.add(t, arp(chord, BEAT * 4, 0, 0.5, 0.06), 0.12)
-                mus.add(t, bassn(root - 12, BEAT * 3.8, "saw", 300), 0.35)
-            if s16 == 0: mus.add(t, kick(1.3), 0.65)
-            if s16 == 8: mus.add(t, snare(15), 0.3)
-            if s16 % 4 == 2: mus.add(t, hat(seed=s16), 0.09)
-            if s16 == 14 and bar % 2 == 1: mus.add(t, tom(160, 80, 0.3), 0.35)
-            if bar % 2 == 0 and s16 == 0: hero(t, "tri", 0, 0.16, t1)
-        if style == "crush":                                      # crash: distorted bass, heavy drums
-            if s16 % 4 == 0: mus.add(t, kick(1.6), 0.8)
-            if s16 in (4, 12): mus.add(t, snare(16), 0.35)
-            if s16 % 2 == 1: mus.add(t, tom(110, 55, 0.3), 0.35)
-            if s16 % 2 == 0:
-                mus.add(t, bassn(root - 12 + (12 if s16 % 8 == 6 else 0), st * 1.8, "square"), 0.4)
-            if s16 == 0: mus.add(t, brass(root + 12, BEAT * 3.8), 0.16)
-        if style == "sparkle":                                    # ring: fast music-box arps around the chord
-            mus.add(t, musicbox([chord[0], chord[1], chord[2], chord[1] + 12][s16 % 4] + 12, 0.25), 0.15)
-            if s16 in (0, 8): mus.add(t, kick(0.8), 0.5)
-            if s16 in (4, 12): mus.add(t, snare(13), 0.25)
-            if s16 % 2 == 1: mus.add(t, hat(seed=s16), 0.1)
-            if s16 in (0, 6, 8, 14): mus.add(t, bassn(root - 12, st * 2, "tri", 700), 0.4)
-        if style == "bright":                                     # twist: happy C-major groove
-            if s16 % 2 == 0: mus.add(t, pluck(chord[(s16 // 2) % 3] + 12, 0.35), 0.28)
-            if s16 in (0, 8, 10): mus.add(t, kick(0.7), 0.5)
-            if s16 in (4, 12): mus.add(t, snare(14), 0.3)
-            if s16 % 2 == 1: mus.add(t, hat(seed=s16), 0.1)
-            if s16 in (0, 8): mus.add(t, bassn(root - 12, st * 3, "tri", 700), 0.4)
-            if s16 in (3, 11): mus.add(t, bassn(root, st, "tri", 700), 0.25)
-        if style == "wobble":                                     # kicker: wobble bass on the beat
-            if s16 % 4 == 0: mus.add(t, kick(1.0), 0.6)
-            if s16 in (4, 12): mus.add(t, snare(13), 0.35)
-            if s16 % 2 == 1: mus.add(t, hat(seed=s16), 0.12)
-            if s16 in (0, 8): mus.add(t, wub(root - 12, BEAT * 1.9), 0.5)
-            if s16 in (2, 10): mus.add(t, musicbox(chord[2] + 12, 0.3), 0.12)
-        step += 1; t += st
+    sid = sc["id"]; song, lead, octv, drums, bass, bel = CFG[sid]
+    mel, roots, bar_u, u = SONG[song]
+    if sid in SLOW: u *= 112 / 100
+    t0 = sc["start"]; t1 = t0 + sc["dur"]
+    start = hook_hit if sid == "hook" else t0
+    song_spans.append((t0, t1, start, u, bar_u, roots, song))
+    if sid == "hook":                                                      # before the hit: soft toms + bells
+        tt = t0
+        while tt < hook_hit - 0.05:
+            mus.add(tt, tom(90, 50, 0.5), 0.5); mus.add(tt + BEAT / 2, bells(0.1, 1), 0.25); tt += BEAT
+    # melody (loops)
+    tt = start
+    while tt < t1 - 0.05:
+        for m, ln in mel:
+            if tt >= t1 - 0.05: break
+            dur = ln * u * 0.92
+            if m is not None: mus.add(tt, lead_note(lead, m + octv, min(dur, t1 - tt)), 0.24 if lead != "brass" else 0.2)
+            tt += ln * u
+    # bass, drums, bells on the song's own grid
+    nb = int((t1 - start) / (bar_u * u)) + 1
+    for k in range(nb):
+        bt = start + k * bar_u * u
+        if bt >= t1 - 0.02: break
+        r = roots[k % len(roots)]; bl = bar_u * u
+        if bass == "pulse":
+            for q in range(bar_u): mus.add(bt + q * u, lowpass(osc(note(r - 12 + (7 if q == 2 else 0)), int(u * 0.8 * SR), "saw"), 500) * adsr(int(u * 0.8 * SR), 0.005, 0.1, 0.6, 0.05), 0.33)
+        elif bass == "bounce":
+            for q in range(bar_u): mus.add(bt + q * u, lowpass(osc(note(r - 12 + (12 if q % 2 else 0)), int(u * 0.5 * SR), "square", 0.3), 900) * adsr(int(u * 0.5 * SR), 0.005, 0.05, 0.5, 0.05), 0.35)
+        elif bass == "walk":
+            for q in range(bar_u): mus.add(bt + q * u, lowpass(osc(note(r - 12 + [0, 4, 7, 12][q % 4]), int(u * 0.8 * SR), "tri"), 700), 0.45)
+        elif bass in ("pad", "drone"):
+            n = int(bl * SR); ch = [r + 12, r + 12 + third(r), r + 19]
+            mus.add(bt, lowpass(sum(osc(note(m), n, "tri") for m in ch), 1000) * adsr(n, 0.3, 0.3, 0.7, 0.3), 0.14 if bass == "pad" else 0.2)
+        elif bass == "dist":
+            n = int(bl * SR); sig = np.tanh(3 * osc(note(r - 12), n, "saw")) * 0.5; mus.add(bt, lowpass(sig, 600) * adsr(n, 0.02, 0.3, 0.7, 0.2), 0.4)
+        # drums
+        for q in range(bar_u * 2):                                        # 8th/16th sub-steps
+            st_ = bt + q * u / 2
+            if st_ >= t1 - 0.02: break
+            if drums == "68":
+                if q == 0: mus.add(st_, kick(1.0), 0.6); mus.add(st_, tom(), 0.4)
+                if q == 3 and k % 2 == 1: mus.add(st_, snare(12), 0.3)
+                if q % 2 == 0 and k % 2 == 0 and q == 4: mus.add(st_, tom(220, 140, 0.2), 0.35)
+            elif drums in ("comedy", "pop", "bounce"):
+                if q == 0: mus.add(st_, kick(0.7), 0.5)
+                if q == 4 and drums != "bounce": mus.add(st_, snare(13), 0.25)
+                if drums == "bounce" and q in (2, 6): mus.add(st_, snare(13), 0.18)
+            elif drums == "soft":
+                if q == 0: mus.add(st_, kick(0.6), 0.35)
+            elif drums == "heavy":
+                if q % 2 == 0: mus.add(st_, kick(1.6), 0.7)
+                if q % 2 == 1: mus.add(st_, tom(110, 55, 0.3), 0.35)
+            if bel and q % 2 == 1: mus.add(st_, bells(0.1, q + k), 0.22)
+            if bel and q % 2 == 0: mus.add(st_, hat(seed=q), 0.07)
 
 # ---------------- SFX: loud, clear, in key ----------------
 fx = Track(TOTAL)
 def chord_at(t):
     sc = next(x for x in R.timeline if x["start"] <= t < x["start"] + x["dur"] + 1e-6)
-    bar = int((t - sc["start"]) / (BEAT * 4) + 1e-6)
-    return (CMAJ if STYLE[sc["id"]] == "bright" else AM)[bar % 4]
+    return (38, DMAJC) if STYLE[sc["id"]] == "bright" else (38, DMIN)
 def womp():
     out = np.zeros(int(1.4 * SR))
     for i, (m, ln) in enumerate([(57, 0.25), (56, 0.25), (55, 0.25), (54, 0.6)]):
@@ -234,9 +185,11 @@ def womp():
         s = lowpass(osc(note(m) * (1 + (0.02 * np.sin(2 * np.pi * 6 * x) if i == 3 else 0)), n, "saw"), 1100) * adsr(n, 0.02, 0.05, 0.8, 0.08)
         o = int(i * 0.25 * SR); out[o:o + n] += s[:len(out) - o]
     return out * 0.5
-def drop(m):
-    x = T(0.25); f = note(m) * (1 + 0.8 * np.exp(-x * 30))
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 14)
+def rip(dur=0.35, seed=0):
+    x = T(dur); return bandpass(noise(len(x), 600 + seed), 1500, 6000) * (0.5 + 0.5 * (np.sin(2 * np.pi * 70 * x) > 0)) * np.exp(-x * 6)
+def drill_buzz(dur=0.8, f0=70):
+    x = T(dur); f = f0 * (1 + 0.15 * np.sin(2 * np.pi * 9 * x))
+    return lowpass(np.tanh(3 * osc(f, len(x), "saw")), 1800) * np.minimum(1, x / 0.05) * np.minimum(1, (dur - x) / 0.15)
 for at, kind, p in ev:
     root, chord = chord_at(max(0.0, at))
     if kind == "riser": fx.add(at, riser(0.9, 200, 1600), 0.5)
@@ -245,18 +198,16 @@ for at, kind, p in ev:
     elif kind == "shimmer": fx.add(at, sparkle(61 + p, 10, 90), 0.5)
     elif kind == "creak": x = T(1.4); fx.add(at, lowpass(osc(90 + 30 * x, len(x), "saw"), 800) * np.sin(np.pi * x / 1.4) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * x)), 0.35)
     elif kind == "thunk": fx.add(at, thud(1.6), 1.0); fx.add(at, tom(80, 40, 0.5), 0.6); fx.add(at + 0.25, womp(), 0.8)
-    elif kind == "ding": fx.add(at, ding(chord[0] + 12, 1.0), 0.6); fx.add(at + st, ding(chord[2] + 12, 1.0), 0.45)
-    elif kind == "slosh":
-        x = T(0.8); fx.add(at, lowpass(noise(len(x), 480 + p), 1100) * np.sin(np.pi * x / 0.8), 0.7)
-        for k in range(4): fx.add(at + k * st * 2, drop(chord[(k + p) % 3] + 12 + 12 * (k % 2)), 0.5)
+    elif kind == "ding": fx.add(at, ding(chord[0] + 24, 1.0), 0.7)
+    elif kind == "slosh": x = T(0.8); fx.add(at, lowpass(noise(len(x), 480 + p), 1100) * np.sin(np.pi * x / 0.8), 0.8)
     elif kind == "thoom": fx.add(at, tom(70 - (p % 3) * 6, 35, 0.8), 0.7)
     elif kind == "crunch": fx.add(at, crunch(0.4, 303 + p), 0.7); fx.add(at, tom(90 - p, 45, 0.4), 0.4)
     elif kind == "whoosh": fx.add(at, whoosh(0.6, p % 2 == 0, 470 + p), 0.6)
     elif kind == "sparkle": fx.add(at, sparkle(51 + p, 8, 86), 0.7)
-    elif kind == "stinger": fx.add(at, ding(72, 1.6), 0.7); fx.add(at + st * 2, ding(79, 1.4), 0.5); fx.add(at, sparkle(18, 6, 86), 0.6)
+    elif kind == "stinger": fx.add(at, ding(74, 1.6), 0.7); fx.add(at, sparkle(18, 6, 86), 0.6)
     elif kind == "tick": fx.add(at, blip(SCALE[p % 8] + 12, 0.06, "square", 0.25), 0.55)
     elif kind == "rumble": fx.add(at, rumble(2.0, 302 + p), 0.8)
-    elif kind == "blip": fx.add(at, blip([69, 72, 76][p] + 12, 0.1, "square", 0.25), 0.8)
+    elif kind == "blip": fx.add(at, blip([74, 78, 81][p] + 12, 0.1, "square", 0.25), 0.8)
     elif kind == "swish": fx.add(at, whoosh(0.3, True, int(at * 10)), 0.4)
 
 # ---------------- voice + mix ----------------
@@ -266,10 +217,10 @@ v = vo.x / (np.abs(vo.x).max() + 1e-9) * 0.9
 env = np.convolve(np.abs(v), np.ones(int(0.08 * SR)) / int(0.08 * SR), "same")
 env = np.clip(env / (env.max() * 0.35), 0, 1)
 DUCK = float(os.environ.get("DUCK", "0.55"))
-music = echo(crush(mus.x), BEAT * 0.75, 0.35, 0.22); fxr = crush(fx.x, 7, 2)
+music = reverb(mus.x, 0.28); fxr = reverb(fx.x, 0.15)
 N = int((TOTAL + 0.3) * SR)
 fade = np.minimum(1, (TOTAL + 0.3 - np.arange(N) / SR) / 1.0)
-MG, FG = float(os.environ.get("MG", "0.31")), float(os.environ.get("FG", "0.45"))
+MG, FG = float(os.environ.get("MG", "0.27")), float(os.environ.get("FG", "0.45"))
 mus_b = MG * music[:N] * (1 - DUCK * env[:N]) * fade
 fx_b = FG * fxr[:N] * (1 - 0.25 * env[:N]) * fade
 sp = env[:N] > 0.5
@@ -282,5 +233,5 @@ print("music vs voice (speech) %.1f dB | music between lines %.1f dBFS | voice %
       % (db(mus_b[sp]) - db(v[:N][sp]), db(mus_b[~sp]), db(v[:N][sp]), 20 * np.log10(np.abs(fx_b).max() + 1e-9)))
 mix = np.tanh((v[:N] + mus_b + fx_b) * 1.1) / np.tanh(1.1)
 write_wav("mix.wav", mix)
-mo = (MG * music[:N] + FG * fxr[:N]) * fade; write_wav("music_only.wav", 0.9 * np.tanh(1.2 * mo / (np.abs(mo).max() + 1e-9)))   # music + SFX, no voice
+mo = (MG * music[:N] + FG * fxr[:N]) * fade; write_wav("music_only.wav", 0.9 * mo / (np.abs(mo).max() + 1e-9))
 print("audio", round(N / SR, 2), "events", len(ev))

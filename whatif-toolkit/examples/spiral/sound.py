@@ -8,7 +8,7 @@ import render as R
 from soundlib import *
 
 TOTAL = R.TOTAL
-BEAT = R.BEAT; st = BEAT / 4
+BEAT = 60 / float(os.environ.get("MUSIC_BPM", "152")); st = BEAT / 4   # fast: keeps it energetic
 # D double-harmonic ("desert") key: D Eb F# G A Bb C#
 DH = [(38, [50, 54, 57]), (39, [51, 55, 58]), (38, [50, 54, 57]), (43, [55, 58, 62])]   # D Eb D Gm
 DMAJ = [(38, [50, 54, 57]), (43, [55, 59, 62]), (45, [57, 61, 64]), (38, [50, 54, 57])]  # D G A D (sunrise)
@@ -65,13 +65,13 @@ SONG = dict(kings=(KINGS, KINGS_ROOTS, 3, BEAT / 2), godrest=(GODREST, GODREST_R
             hark=(HARK, HARK_ROOTS, 4, BEAT), deck=(DECK, DECK_ROOTS, 4, BEAT), silent=(SILENT, SILENT_ROOTS, 3, BEAT),
             carol=(CAROL, CAROL_ROOTS, 3, BEAT * 0.75))
 #           song       lead     oct  drums    bass     bells
-CFG = dict(hook=("deck", "brass", 0, "pop", "walk", 1), shape=("deck", "square", 12, "comedy", "bounce", 1),
-           down=("godrest", "square", 12, "comedy", "bounce", 1), sky=("silent", "tri", 12, "none", "pad", 1),
-           sun=("kings", "tri", 12, "none", "drone", 0), ocean=("godrest", "pluck", 12, "soft", "pad", 1),
-           walk=("deck", "square", 12, "bounce", "bounce", 1), collapse=("carol", "brass", 0, "heavy", "dist", 0),
-           twist=("hark", "pluck", 12, "none", "drone", 0), kicker=("hark", "square", 0, "pop", "walk", 1),
-           outro=("deck", "brass", 0, "pop", "pulse", 1))
-SLOW = ("sun", "twist")
+CFG = dict(hook=("deck", "brass", 0, "68", "pulse", 1), shape=("deck", "square", 12, "pop", "bounce", 1),
+           down=("godrest", "square", 12, "comedy", "bounce", 1), sky=("silent", "square", 12, "pop", "walk", 1),
+           sun=("kings", "square", 12, "68", "pulse", 1), ocean=("godrest", "pluck", 12, "bounce", "bounce", 1),
+           walk=("deck", "square", 12, "bounce", "bounce", 1), collapse=("carol", "brass", 0, "heavy", "dist", 1),
+           twist=("hark", "square", 12, "68", "pulse", 1), kicker=("hark", "square", 0, "pop", "walk", 1),
+           outro=("deck", "brass", 0, "68", "pulse", 1))
+SLOW = ()
 STYLE = {k: ("bright" if v[0] in ("hark", "deck", "silent") else "minor") for k, v in CFG.items()}
 DMIN = [62, 65, 69]; DMAJC = [62, 66, 69]
 
@@ -196,7 +196,7 @@ DUCK = float(os.environ.get("DUCK", "0.55"))
 music = reverb(mus.x, 0.28); fxr = reverb(fx.x, 0.15)
 N = int((TOTAL + 0.3) * SR)
 fade = np.minimum(1, (TOTAL + 0.3 - np.arange(N) / SR) / 1.0)
-MG, FG = float(os.environ.get("MG", "0.31")), float(os.environ.get("FG", "0.45"))
+MG, FG = float(os.environ.get("MG", "0.27")), float(os.environ.get("FG", "0.45"))
 mus_b = MG * music[:N] * (1 - DUCK * env[:N]) * fade
 fx_b = FG * fxr[:N] * (1 - 0.25 * env[:N]) * fade
 sp = env[:N] > 0.5

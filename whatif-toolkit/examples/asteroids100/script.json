@@ -1,0 +1,15 @@
+[
+  {"id": "hook",    "text": "What if a hundred asteroids hit Earth?"},
+  {"id": "warn",    "text": "We'd see them coming. A hundred space rocks, all heading straight for us."},
+  {"id": "size",    "text": "Say each one is ten kilometers wide. That's the size of the rock that wiped out the dinosaurs."},
+  {"id": "first",   "text": "The first one hits, and blasts a crater a hundred eighty kilometers wide."},
+  {"id": "rain",    "text": "Then the rest keep coming. Hit after hit, all over the planet."},
+  {"id": "tsunami", "text": "The ones that land in the ocean make tsunamis over a kilometer tall."},
+  {"id": "fire",    "text": "Hot debris rains back down, and forests catch fire all over the world."},
+  {"id": "dark",    "text": "Then dust and smoke block out the Sun. The sky stays dark for years."},
+  {"id": "cold",    "text": "Without sunlight, plants die, and the whole planet drops below freezing."},
+  {"id": "survive", "text": "But Earth itself would survive. Even a hundred hits can't break the planet apart."},
+  {"id": "twist",   "text": "And here's the twist. Earth already gets hit by about a hundred tons of space rock every single day."},
+  {"id": "kicker",  "text": "Most of it is dust smaller than sand, burning up as shooting stars. Every shooting star you've seen was one of them."},
+  {"id": "outro",   "text": "Follow for more what ifs. And comment what should hit Earth next."}
+]

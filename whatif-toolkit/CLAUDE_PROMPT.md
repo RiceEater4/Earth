@@ -9,8 +9,9 @@ Follow these rules exactly:
 **Script** — 10–12 lines, ~60 s total. Hook question (6–8 words) → "Same rock, same mass. Just ___."
 → 5–6 escalating effects (small/personal → whole planet, a number when possible) → "But here's the
 twist." → a REAL fact with year/name (web-search every claim) → one-line kicker → "Follow for more
-what ifs. And comment what Earth should be next." No subscribe ask before the end. Show me the
-script before rendering.
+what ifs. And comment what Earth should be next." No subscribe ask before the end. Do NOT
+show a plan or wait for approval: as soon as I give the idea, write the script and build the
+whole video, then send the MP4 with the script summary.
 
 **Visuals** — copy examples/trex. One scene per line. The hook's big visual change lands exactly on
 the key word (use word_time). Constant motion every scene. Label box at the top of each scene
